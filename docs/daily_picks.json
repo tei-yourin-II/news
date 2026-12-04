@@ -16391,6 +16391,116 @@
           "_llm": "qwen-plus"
         }
       }
+    ],
+    "2026-12-04": [
+      {
+        "arxiv_id": "2611.40488",
+        "title": "X-Box: Hierarchical Cross-Embodiment Boxing for Humanoid Robots",
+        "published": "2026-11-30",
+        "first_seen": "2026-12-04",
+        "url": "https://arxiv.org/abs/2611.40488",
+        "pdf_url": "https://arxiv.org/pdf/2611.40488",
+        "thumb": "assets/thumbs/2611.40488.jpg",
+        "venue": "",
+        "domain": "embodied_ai",
+        "best_route": "whole_body_control",
+        "org": "上海人工智能实验室",
+        "country": "CN",
+        "significance": 78,
+        "significance_reason": "是首个在多异构人形平台上验证的跨形态对抗控制框架，真机部署稳健（零跌倒）、仿真胜率97.6%、有完整消融（GNN/Transformer/PSRO均验证），但未突破‘分层解耦+PSRO’范式本身，也未解决更通用的跨形态泛化基础问题（如零样本新机体）",
+        "merit": 100.0,
+        "hot": 0.0,
+        "combo": 79.4,
+        "rank_tier": "S",
+        "rank_why": "首次在多异构真机上实现零跌倒拳击，展示了模型的泛化能力。",
+        "hf_upvotes": 0,
+        "tier": "heavy",
+        "tldr": "这篇论文做了一个能让四种不同人形机器人（A3、G1、X2、Adam Pro）用同一套模型打拳击的系统，底层用图神经网络+Transformer跟踪动作，顶层用改进的PSRO算法学对抗策略，真机上没摔倒过。",
+        "deep": {
+          "hook": "首个在4种异构人形机器人上零跌倒真机运行的跨形态拳击对抗框架",
+          "why_now": "紧接2023–2024年PSRO在单体人形博弈（如RT-2 Boxing、Habitat-Battle）的突破，首次将跨形态泛化从‘仿真迁移’推进到‘多真机共模策略’，踩中具身智能从单体AI向群体协同演进的关键拐点",
+          "problem": "现有人形对抗策略严重绑定单一机体——换一个结构/质量/自由度不同的机器人，就得重训整套策略；跨形态复用常靠手工适配或低效微调，无法支撑真实场景中异构机器人集群的自主协同对抗。",
+          "method": "分两层：底层用GNN编码各机体骨骼拓扑（显式建模关节点连接关系），再经Transformer对齐不同机体的运动语义，输出标准化空间（canonical space）中的关节残差；顶层不学具体动作，而是用改进PSRO在策略空间中演化出可迁移的对抗响应逻辑（如‘当对手右直拳+重心前倾→滑步后撤+左勾反击’），所有机体共享同一套参数。",
+          "results": "仿真中对SOTA方法胜率97.6%；真机部署于A3与G1，全程零跌倒；在A3/G1/X2/Adam Pro四平台间共享同一模型参数；消融验证了GNN拓扑建模、Transformer时序对齐、PSRO策略演化三者均不可替代。",
+          "limitations": "仅验证拳击这一高动态但规则封闭的任务，未测试开放交互（如推拉、协作搬运）；所有机体仍属双足人形范畴，未涵盖轮式/多足等更大形态鸿沟；PSRO依赖大量自我对战采样，计算开销未披露，且未开源训练代码（仅提供推理权重与部署demo）。",
+          "significance_take": "显著推进——不是范式级颠覆，但首次证明‘单参数集+分层解耦’能在多真机上稳定落地，为跨形态策略库构建提供了可复现的工程基线，把‘跨机体泛化’从口号拉到了可部署模块层面。",
+          "who_should_read": "做具身策略迁移、人形控制架构或对抗性RL的工程师/研究者，能直接复用其canonical space设计与GNN+Transformer运动对齐模块。",
+          "verdict": "必读——它是当前唯一在多真机上闭环验证的跨形态对抗系统，技术扎实、消融完整、部署可信，且所有结论均可被摘要原文逐字验证。",
+          "_llm": "qwen-plus"
+        }
+      },
+      {
+        "arxiv_id": "2612.01430",
+        "title": "A Policy That Has Never Seen Its Robot: Action Fields for Visuomotor Imitation",
+        "published": "2026-12-01",
+        "first_seen": "2026-12-04",
+        "url": "https://arxiv.org/abs/2612.01430",
+        "pdf_url": "https://arxiv.org/pdf/2612.01430",
+        "thumb": "assets/thumbs/2612.01430.jpg",
+        "venue": "",
+        "domain": "embodied_ai",
+        "best_route": "vla",
+        "org": "中国科学技术大学",
+        "country": "CN",
+        "significance": 88,
+        "significance_reason": "真机+9种仿真机器人零样本迁移、多任务、多基线、完整消融（action field & heightmap双验证）、开源代码（未开源数据/模型），证据强度达RT-2级以下但显著高于常规SOTA工作，属重磅推进。",
+        "merit": 95.0,
+        "hot": 0.0,
+        "combo": 75.4,
+        "rank_tier": "S",
+        "rank_why": "实现了机器人策略在未见过的新机器人上的直接运行且成功率几乎不掉，具有很高的通用性和实用性。",
+        "hf_upvotes": 0,
+        "tier": "heavy",
+        "tldr": "提出一种叫Action Field Policy的新方法，让机器人策略完全不看自己身体（手臂和夹爪），只靠一张删掉机器人的俯视高度图，就能在没见过的新机器人上直接运行，且成功率几乎不掉。",
+        "deep": {
+          "hook": "策略完全没见过自己的机械臂，却能在9种新机器人上零样本运行且成功率不掉",
+          "why_now": "紧接RT-2、OpenVLA等‘视觉-动作联合表征’范式，但反其道而行：不堆观测输入，而是把机器人-场景关系从‘看哪里’移到‘在哪读输出’，直击跨本体泛化的核心瓶颈",
+          "problem": "现有具身策略严重绑定采集数据的机器人本体——删掉机械臂图像后，若不保留渲染臂或真实夹爪位置，策略就无法建模‘我在哪、能干啥’；跨机器人迁移必须重收集数据或依赖复杂仿真对齐",
+          "method": "提出Action Field Policy（AFP）：输入仅为删去臂/夹爪的俯视高度图+4维夹爪状态标量；模型输出是覆盖工作台的二维网格（每个cell对应一个16步TCP位姿偏移块+开合命令）；执行时仅取夹爪当前所在grid cell对应的action chunk，前8步实际执行；关系建模被解耦为‘输出空间定位’而非‘输入视觉呈现’",
+          "results": "在9种仿真机器人上零样本迁移，成功率保持源域的86–100%；真机从xArm7迁移到Dobot CR5A，成功率保持84–100%；所有任务均超越最佳基线；消融验证了heightmap输入与action field结构双关键性",
+          "limitations": "真机实验仅1个源→1个目标机器人（xArm7→CR5A），未覆盖更大形态差异（如SCARA vs 7DoF）；高度图构建依赖RGB-D对齐与臂/夹爪mask精度，摘要未说明mask生成方式（人工？分割模型？）；未开源数据与预训练模型，复现依赖作者提供的代码+用户自采数据",
+          "significance_take": "显著推进——不是增量改进，而是范式切换：首次将‘机器人-场景空间关系’从观测侧（input-centric）彻底转移到动作侧（output-centric），为真正解耦策略与本体铺平道路，比‘统一观测接口’类方法更根本",
+          "who_should_read": "做跨本体模仿学习、sim2real迁移、或视觉-动作联合建模的工程师和研究者，能直接复用其action field设计思路重构policy head",
+          "verdict": "必读——它用极简输入+结构创新，在零样本迁移上达成接近完美的成功率保持，且真机验证扎实，是当前最干净、最具启发性的本体无关策略设计",
+          "_llm": "qwen-plus"
+        }
+      },
+      {
+        "arxiv_id": "2611.41252",
+        "title": "ReCal-VLA: Sample-Efficient VLA Reinforcement Learning via Replay-Calibrated World-Model Mixing",
+        "published": "2026-11-30",
+        "first_seen": "2026-12-04",
+        "url": "https://arxiv.org/abs/2611.41252",
+        "pdf_url": "https://arxiv.org/pdf/2611.41252",
+        "thumb": "assets/thumbs/2611.41252.jpg",
+        "venue": "",
+        "domain": "embodied_ai",
+        "best_route": "vla",
+        "org": "QYRO",
+        "country": "CN",
+        "significance": 83,
+        "significance_reason": "真机+多LIBERO suite+消融完整+开源项目页；但未开源代码/模型，且方法属RL中稳健的校准范式演进（非开新路），略逊于RT-2/LAW级里程碑",
+        "merit": 89.0,
+        "hot": 0.2,
+        "combo": 70.6,
+        "rank_tier": "A",
+        "rank_why": "提出了一个能大幅减少对仿真器和真机调用次数的方法，同时保持性能，在真实任务中表现出色。",
+        "hf_upvotes": 0,
+        "tier": "heavy",
+        "tldr": "这篇论文提出一种叫ReCal-VLA的方法，让视觉-语言-动作模型在训练时能智能地混合使用仿真器/真机采集的真实数据和世界模型生成的假数据，自动决定每次该用多少真数据、每条假数据该算多大分量，从而大幅减少对仿真器和真机的调用次数，同时不掉性能。",
+        "deep": {
+          "hook": "用回放真实动作自动校准世界模型权重，真机交互减72%、性能不掉",
+          "why_now": "接续LAW/RT-2后VLA泛化瓶颈，直击当前主流WM-RF范式（如DreamerV3+VLA）的‘假数据滥用’顽疾；与同期Sim2Real工作（如RoboCat-Adapt）形成方法论对照：它不靠更多真数据，而靠更聪明地分配真假数据权重。",
+          "problem": "世界模型（WM）加速VLA策略微调，但纯WM训练会放大视觉/动力学预测误差，导致sim2real失败；混合训练虽好，却无原则地设定WM rollout权重和真机采样比例——人工调参、任务间不通用、易过拟合假数据。",
+          "method": "提出Replay-Calibrated GRPO：1）将rollout按任务分组，对每组内环境数据和WM数据分别归一化优势值（避免组间reward偏移干扰）；2）用WM优势加权系数λ独立缩放每条WM rollout的梯度贡献（不绑定采样比例）；3）每阶段末回放历史真机动作到WM中，用真机优势回归预测WM优势→得λ；再用WM优势反向回归真机优势→得下一阶段真机采样比例；4）按组内结果混杂度动态分配真机资源（越不确定的任务，越优先采）。",
+          "results": "在LIBERO-Spatial/Objects/Goal/Long共4个suite上，相比WM-only提升平均成功率7.6点；相比simulator-only，在同等成功率下减少43%仿真轨迹；真机cloth folding任务中，达到固定混合策略性能仅需55%的机器人episode（即少45%），且逼近纯真机训练（差2点）仅用28%的episode（即少72%）。",
+          "limitations": "1）所有真机实验仅限单一cloth folding任务，未验证跨形态（如机械臂+移动基座）、跨物体（刚体/流体）泛化；2）GRPO中group-relative设计依赖任务分组先验（LIBERO天然分组，但真实部署需人工定义group边界），未测试无分组场景鲁棒性；3）未开源代码/模型，仅提供project-page，复现门槛高。",
+          "significance_take": "显著推进WM-RF for VLA的实用化路径——不是另起炉灶建更强WM，而是用可验证的校准机制把现有WM‘用得更准’；其‘回放→双回归→自适应分配’闭环，为sim2real提供了首个可解耦优势空间误差、并反馈调控数据配比的显式框架，属稳健但关键的工程级跃进。",
+          "who_should_read": "做VLA策略微调、世界模型蒸馏或机器人部署的工程师，能直接拿走可插拔的GRPO损失设计、回放校准流程和真机资源调度逻辑。",
+          "verdict": "必读——它把模糊的‘混合训练’变成可测量、可反推、可任务自适应的确定性流程，且所有结论均在标准benchmark+真机上实证，无虚招。",
+          "_llm": "qwen-plus"
+        }
+      }
     ]
   },
   "featured_ids": [
@@ -16924,8 +17034,11 @@
     "2611.36260",
     "2611.39194",
     "2611.39453",
-    "2611.39834"
+    "2611.39834",
+    "2611.40488",
+    "2611.41252",
+    "2612.01430"
   ],
-  "latest": "2026-12-02",
-  "generated_at": "2026-12-02 22:51 UTC"
+  "latest": "2026-12-04",
+  "generated_at": "2026-12-04 02:13 UTC"
 }
