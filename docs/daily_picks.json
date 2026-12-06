@@ -16611,6 +16611,116 @@
           "_llm": "qwen-plus"
         }
       }
+    ],
+    "2026-12-06": [
+      {
+        "arxiv_id": "2612.04832",
+        "title": "Flow Once, Act Many: Towards Zero-Step Flow Policies for Robot Manipulation",
+        "published": "2026-12-03",
+        "first_seen": "2026-12-06",
+        "url": "https://arxiv.org/abs/2612.04832",
+        "pdf_url": "https://arxiv.org/pdf/2612.04832",
+        "thumb": "assets/thumbs/2612.04832.jpg",
+        "venue": "",
+        "domain": "embodied_ai",
+        "best_route": "vla",
+        "org": "南洋理工大学",
+        "country": "CN",
+        "significance": 78,
+        "significance_reason": "是首个在仿真+真机多任务上系统验证‘流向量跨步复用’可行性的工程方案，有扎实的消融（reuse supervision关键）、自适应门控、多基线对比和真实硬件部署，但未突破生成式策略范式本身，属显著工程推进而非理论/架构突破。",
+        "merit": 100.0,
+        "hot": 0.0,
+        "combo": 79.4,
+        "rank_tier": "S",
+        "rank_why": "首次提出并验证了零步流策略，显著降低推理延迟且任务成功率几乎不掉，有真机实验和仿真验证。",
+        "hf_upvotes": 0,
+        "tier": "heavy",
+        "tldr": "提出一种叫0-Flow的机器人操作策略，它只算一次视觉+流预测（最耗时部分），之后多次复用这个结果生成动作，大幅降低推理延迟，同时任务成功率几乎不掉。",
+        "deep": {
+          "hook": "只算1次光流，复用N次动作生成——0-Flow把机器人策略推理延迟砍掉55%而不掉成功率",
+          "why_now": "接续LIBERO benchmark兴起后对‘生成式策略实时性’的工程攻坚需求；直接挑战One-Step Flow（如RT-1、FusionPolicy）中被默认的‘每步必重算流’假设，踩中具身智能落地卡点：边缘设备上视觉-动作联合推理的算力墙",
+          "problem": "当前主流生成式操作策略（如one-step flow policies）虽比扩散/自回归模型快，但仍需在每个动作块（chunk）生成前重复执行高成本的视觉编码+光流预测，导致真机部署时推理延迟高、帧率低、响应滞后；而人类操作中连续动作常共享相似运动意图，冗余计算明显。",
+          "method": "提出0-Flow：首次将‘流向量’解耦为‘一次性计算+多步复用’模块——用缓存的早期flow vector + 当前时刻状态编码（关节角/位姿/夹爪）合成新动作块；引入可学习的adaptive reuse gate动态决定何时重算flow；训练时强制模型用历史flow vector预测当前动作（跨步监督），而非仅用当前视觉输入。",
+          "results": "在15个LIBERO仿真任务上推理时间降低55.4%，5个真实机械臂任务降低54.6%；成功率与基线one-step flow policy基本持平（摘要明确说‘similar success rates’）；消融证实reuse supervision和adaptive gate均为必要组件。",
+          "limitations": "所有实验均基于预定义动作块长度（H步）和固定重用步数窗口，未验证变长动作或突发扰动下的鲁棒复用；未公开复用步数上限或失败案例统计，泛化到非演示分布动作（如强扰动恢复）能力未知；仍依赖标准flow网络架构，未解决光流本身在遮挡/无纹理场景的固有失效问题。",
+          "significance_take": "属显著工程推进：首次系统验证‘流向量跨步复用’在sim2real多任务上的可行性与收益边界，为生成式策略轻量化提供可即插即用的模块化设计范式（非黑箱提速），但未改变‘视觉→flow→动作’的三层映射本质，亦未引入新表征或学习目标。",
+          "who_should_read": "做机器人实时控制、边缘部署或生成式策略工程优化的工程师——能直接复用其reuse gate设计、跨步监督训练逻辑和真机延迟测量方法。",
+          "verdict": "必读：它是当前少有的、在仿真+真机双环境用硬指标（54.6%延迟下降+成功率不降）证伪‘每步必算流’教条的扎实工作，工程启发性强，且代码/页面已开源。",
+          "_llm": "qwen-plus"
+        }
+      },
+      {
+        "arxiv_id": "2612.05026",
+        "title": "HuGEM: A Humanoid Manipulation Dataset with Paired Goal- and Execution-Level Instructions",
+        "published": "2026-12-03",
+        "first_seen": "2026-12-06",
+        "url": "https://arxiv.org/abs/2612.05026",
+        "pdf_url": "https://arxiv.org/pdf/2612.05026",
+        "thumb": "assets/thumbs/2612.05026.jpg",
+        "venue": "",
+        "domain": "embodied_ai",
+        "best_route": "vla",
+        "org": "ETRI",
+        "country": "KR",
+        "significance": 78,
+        "significance_reason": "是首个在真机上系统解耦‘任务完成’与‘执行细节遵循’的数据集+基准，实证扎实（4任务/40配置/3次重试/多策略对比/IFR量化），但未提出新模型或算法，属重磅方法论验证而非范式突破。",
+        "merit": 95.0,
+        "hot": 0.0,
+        "combo": 75.4,
+        "rank_tier": "S",
+        "rank_why": "构建了一个真实世界人形机器人操作数据集HuGEM，并系统测试了机器人模型能否真正按指令细节执行，提供了真机实验和详细的对比分析。",
+        "hf_upvotes": 0,
+        "tier": "heavy",
+        "tldr": "这篇论文构建了一个真实世界人形机器人操作数据集HuGEM，包含3.3万条演示，每条都配对了‘只说目标’和‘还说具体怎么做（哪只手、是否交接等）’两种自然语言指令，用它系统测试了机器人模型能否真正按指令细节执行，而不仅是完成任务。",
+        "deep": {
+          "hook": "首个真机人形机器人数据集，每条演示配对‘只说目标’和‘连哪只手都指定’两种指令，实证揭示：任务成功≠听懂指令",
+          "why_now": "接续RT-2、OpenVLA等语言条件化策略的热潮，但直击其隐性缺陷——现有SOTA模型在‘执行级遵循’上集体失语；同期工作（如ALFRED2、BEHAVIOR）仍限仿真或单粒度指令，HuGEM首次在真实人形平台系统解耦粒度与行为",
+          "problem": "当前语言驱动机器人策略评估严重偏重‘任务是否完成’，却忽略‘是否按指令细节执行’（如该用左手还是右手、是否交接）。这种盲区导致模型看似聪明，实则无法响应用户对执行过程的精确意图，阻碍人机可信协作。",
+          "method": "在ETRI自研人形机器人上采集33,365条真实操作演示，覆盖4类任务（抓取/放置/交接/组合），每条行为同步标注两种自然语言指令：goal-level（仅目标，如‘把杯子放到托盘上’）和execution-level（含动作约束，如‘用左手抓杯，右手托盘，再交接给右手’）；构建基准时固定任务目标，只切换指令粒度或执行细节，用IFR（Instruction Following Rate）量化细节遵循程度，而非仅用成功率",
+          "results": "在4任务、40种配置、3次重试的真机测试中：① 指令粒度不匹配（如训练用goal-level、测试用execution-level）导致任务成功率波动显著；② 即使跨粒度训练的策略，任务成功率仍高，但IFR平均下降明显（摘要未给具体数值，但明确报告‘less reliable at following specified execution details’）；③ 所有对比策略均表现出‘高任务成功、低IFR’的系统性偏差",
+          "limitations": "① 未提出新模型或算法，纯数据集+基准，工程复现依赖作者code-only发布（无预训练权重/训练脚本细节）；② 任务覆盖仅4类、场景静态、无遮挡/动态干扰，泛化性未经多环境或多机器人验证；③ IFR计算依赖人工定义的执行细节标签（如‘手部选择’），未说明标签一致性检验或细粒度动作对齐方法，主观性存疑",
+          "significance_take": "属显著推进——不是增量修补，而是首次在真实人形平台上建立‘指令粒度-执行遵循’的可测量分离范式，为语言条件化控制补上关键评估维度，倒逼后续模型设计必须兼顾goal achievement与behavioral fidelity",
+          "who_should_read": "做语言驱动机器人策略的研究者应读，能立刻获得真机可测的指令遵循评估协议与基线缺口；工程师可直接复用HuGEM的IFR指标诊断自家策略的‘听话能力’短板",
+          "verdict": "必读——它不造新模型，但用一把标尺戳破了当前语言机器人‘伪智能’泡沫，所有声称‘理解自然语言’的工作，现在都得拿HuGEM过一遍IFR",
+          "_llm": "qwen-plus"
+        }
+      },
+      {
+        "arxiv_id": "2612.05206",
+        "title": "Dual-Channel Human Intervention Learning and Variable Residual Authority for Frozen-VLA Residual RL",
+        "published": "2026-12-03",
+        "first_seen": "2026-12-06",
+        "url": "https://arxiv.org/abs/2612.05206",
+        "pdf_url": "https://arxiv.org/pdf/2612.05206",
+        "thumb": "assets/thumbs/2612.05206.jpg",
+        "venue": "",
+        "domain": "embodied_ai",
+        "best_route": "vla",
+        "org": "OMRON SINIC X Corporation",
+        "country": "JP",
+        "significance": 78,
+        "significance_reason": "在真实机器人上验证了三通道干预利用机制的有效性，有明确消融（DC-HIL vs DC-HIL+VRA）、跨任务对比（3个具挑战性的操作任务）、与匹配bound的基线对照（Lever Press中EXPO-FT@β=1.0仍失败），但未开源代码/模型，也未报告多operator或多随机种子实验，属扎实重磅但非里程碑级。",
+        "merit": 89.0,
+        "hot": 0.0,
+        "combo": 70.6,
+        "rank_tier": "A",
+        "rank_why": "提出了一种让冻结的大视觉语言动作模型通过人类干预快速适应新任务的方法，有真机实验和详细对比。",
+        "hf_upvotes": 0,
+        "tier": "heavy",
+        "tldr": "这篇论文提出一种让冻结的大视觉语言动作模型（VLA）在真实机器人上通过人类干预快速适应新任务的方法：不更新大模型，而是训练两个小模块——一个带可变边界的残差策略（负责微调动作）、一个打分 critic（负责选动作），并把每次人工接管同时用于三处：教残差怎么改、调 critic 怎么打分、自动调整残差能改多大的边界。",
+        "deep": {
+          "hook": "冻结VLA大模型+三通道用人类接管信号：教残差怎么改、调critic怎么判、自动学能改多大",
+          "why_now": "接续2023–2024年Frozen-VLA主流范式（如RT-2、OpenVLA），直面其在线适应难痛点；同期工作多只回放接管数据（如EXPO-FT），本文首次结构化拆解干预信号的三重语义并实证增益",
+          "problem": "冻结的大视觉语言动作模型（VLA）难以在真实机器人上快速适配新任务——微调全模型计算昂贵，纯RL样本效率低，而简单回放人类接管数据（imitation-style replay）无法建模‘何时该接管’与‘改多少才合理’的动态权衡。",
+          "method": "提出DC-HIL+VRA双模块框架：1）Dual-Channel Human Intervention Learning（DC-HIL）将每次人工接管同时用于两处监督——残差策略学习‘相对于冻结VLA原始动作的相对修正量’，critic则被显式惩罚接管前的自主动作；2）Variable Residual Authority（VRA）让残差边界本身可学习，依据‘接管修正是否频繁超出当前边界’动态调整，并用熵约束防止温度参数盲目跟随边界漂移。",
+          "results": "在3个真实机器人操作任务（Lever Press、Drawer Open、Cable Insert）上，DC-HIL+VRA显著优于仅回放接管数据的基线（EXPO-FT风格）；关键证据：即使将基线的固定残差边界设为VRA最终学到的更大值，DC-HIL+VRA仍胜出，证明增益来自干预信号的结构性利用而非单纯放宽约束。",
+          "limitations": "未开源代码/模型；仅单operator单随机种子实验（摘要与评分均未提多operator或多seed）；全部结果限于3个任务，未验证跨场景泛化（如新物体、新指令模板）；无仿真预训练或迁移分析，纯real-robot online adaptation，复现门槛极高。",
+          "significance_take": "显著推进Frozen-VLA在线适应路线：首次将人类干预从‘被动数据源’升维为‘主动控制信号源’，通过解耦监督目标（残差/ critic/ bound）建立可解释的干预利用范式，为安全关键场景中人机协同策略学习提供新接口设计原则。",
+          "who_should_read": "做Frozen-VLA落地的研究者和工程师——能直接复用其三通道干预信号建模思路，规避‘接管即模仿’的隐含假设陷阱。",
+          "verdict": "必读：它用干净的real-robot消融证明了‘怎么用接管信号’比‘用多少接管数据’更重要，是Frozen-VLA实用化进程中少有的机制级突破。",
+          "_llm": "qwen-plus"
+        }
+      }
     ]
   },
   "featured_ids": [
@@ -17150,8 +17260,11 @@
     "2611.41252",
     "2611.41771",
     "2612.01430",
-    "2612.02952"
+    "2612.02952",
+    "2612.04832",
+    "2612.05026",
+    "2612.05206"
   ],
-  "latest": "2026-12-05",
-  "generated_at": "2026-12-05 09:16 UTC"
+  "latest": "2026-12-06",
+  "generated_at": "2026-12-06 09:02 UTC"
 }
