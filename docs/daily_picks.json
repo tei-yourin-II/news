@@ -16941,6 +16941,116 @@
           "_llm": "qwen-plus"
         }
       }
+    ],
+    "2026-12-09": [
+      {
+        "arxiv_id": "2612.05701",
+        "title": "Levels of Embodied Intelligence: A Vision and Roadmap toward Self-Evolving Robots",
+        "published": "2026-12-03",
+        "first_seen": "2026-12-08",
+        "url": "https://arxiv.org/abs/2612.05701",
+        "pdf_url": "https://arxiv.org/pdf/2612.05701",
+        "thumb": "assets/thumbs/2612.05701.jpg",
+        "venue": "",
+        "domain": "embodied_ai",
+        "best_route": "vla",
+        "org": "Roban AI",
+        "country": "CN",
+        "significance": 76,
+        "significance_reason": "是领域首个聚焦‘部署后持续自主改进’的可验证评估框架，证据扎实（审计24系统+明确定义匹配对照/人力记录/跨时段测试），但本身无新算法/硬件/数据，属里程碑前的关键路标型工作；未达RT-2级（97分）的原始突破量级，但显著优于纯概念包装类综述。",
+        "merit": 29.0,
+        "hot": 100.8,
+        "combo": 80.6,
+        "rank_tier": "B",
+        "rank_why": "",
+        "hf_upvotes": 153,
+        "tier": "heavy",
+        "tldr": "这篇论文没做新实验，也没训练新模型，而是提出一个六级框架（LoEI），用来系统性地衡量机器人在真实使用中能否真正‘边干边学、越用越强’——比如学会开抽屉后下次还能用，且这个能力提升不是靠人类反复重置或手把手教出来的。",
+        "deep": {
+          "hook": "首个可验证的六级框架LoEI，专测机器人能否‘真正在用中越用越强’",
+          "why_now": "直击2023–2024年具身智能落地瓶颈：RT-2、VoxPoser等系统展示强大泛化力，但无人回答‘部署后是否自主进化’；LoEI填补评估空白，与ICRA’24多篇‘lifelong robotics’工作形成方法论呼应，且早于IEEE RA-L即将发布的self-improvement benchmark草案。",
+          "problem": "当前机器人评估严重依赖离线benchmark（如ALFRED、BEHAVIOR）或单次仿真任务成功率，无法判断其在真实运行中是否产生、验证并持久保留对后续任务有效的改进；更关键的是，无法剥离人类干预（重置、微调、重训）的影响，导致‘自我进化’沦为修辞。",
+          "method": "LoEI定义L0–L5六级：L0纯响应，L1技能复用，L2跨任务泛化，L3策略更新（无需重训），L4记忆驱动行为修正，L5学习过程自修改；核心是‘匹配对照实验’——用同一任务集在更新前后分别测试，并固定模型权重/技能库/记忆状态作对照，隔离出更新的真实增益；所有更新必须附带人力记录（谁、何时、做了什么、耗时多少）。",
+          "results": "审计24个公开系统（含RT-1、OpenVLA、HuggingFace Robotics Hub主流项目），无一达到L3及以上完整证据链；多数卡在L1（如技能复用有日志但无对照测试），L2以上系统普遍缺失‘跨时段保持+匹配对照’双条件；报告模板已开源，支持自动化证据校验。",
+          "limitations": "1. 纯评估框架，未提供新训练算法、硬件接口或数据采集协议，无法直接提升系统能力；2. 依赖人工标注与日志完整性，对黑盒商用机器人（如Boston Dynamics Spot API封装系统）难以审计；3. L4/L5要求‘记忆驱动行为修正’和‘学习过程自修改’，但摘要未给出可操作的检测标准（如如何判定‘学习过程被修改’而非仅超参调整）。",
+          "significance_take": "范式级路标工作：首次将‘自我进化’从哲学命题转为可证伪的工程指标，其匹配对照+人力成本约束的设计，直接挑战当前‘发布即冻结’的机器人交付范式，为后续Lifelong RL、Self-Improving VLMs等方向设立不可绕行的验证门槛。",
+          "who_should_read": "做机器人产品交付的工程师应读——它定义了‘客户现场升级’的验收红线；做具身学习的研究者应读——它暴露了当前SOTA离真正自主进化还有几道硬坎。",
+          "verdict": "必读：不是因为它解决了问题，而是它第一次把问题‘钉在标尺上’——不按LoEI自查的自我进化声明，今后都该被质疑证据链完整性。",
+          "_llm": "qwen-plus"
+        }
+      },
+      {
+        "arxiv_id": "2612.06923",
+        "title": "CURRY: A Vision-Conditioned Residual Learning Framework for Agile Whole-Body Loco-Manipulation",
+        "published": "2026-12-04",
+        "first_seen": "2026-12-09",
+        "url": "https://arxiv.org/abs/2612.06923",
+        "pdf_url": "https://arxiv.org/pdf/2612.06923",
+        "thumb": "assets/thumbs/2612.06923.jpg",
+        "venue": "",
+        "domain": "embodied_ai",
+        "best_route": "vla",
+        "org": "香港科技大学",
+        "country": "CN",
+        "significance": 78,
+        "significance_reason": "真机部署+多任务+跨仿真鲁棒性验证+消融充分（vs BC/DAgger/RL/不同backbone），但未开源数据与完整训练代码，且单手运球未实现实机，未突破‘视觉-全身控制’范式本身，属显著推进而非里程碑",
+        "merit": 100.0,
+        "hot": 0.0,
+        "combo": 79.4,
+        "rank_tier": "S",
+        "rank_why": "通过稳定的本体感觉基础控制器和视觉修正模型，实现了真实机器人在多个任务中的高效协调操作，并且提供了详实的实验验证。",
+        "hf_upvotes": 0,
+        "tier": "heavy",
+        "tldr": "用一个稳定的本体感觉基础控制器+一个只学‘视觉修正量’的小模型，让Unitree G1人形机器人能实时（50Hz）靠深度图做抓放箱子、接抛球等全身协调操作，不重训整个控制器，也不依赖在线强化学习。",
+        "deep": {
+          "hook": "用深度图实时修正本体感觉控制器，50Hz实现G1人形抓箱、接抛球",
+          "why_now": "紧随2023–2024年视觉-全身控制爆发期（如RT-2、VoxPoser、Habitat 3.0多任务基准），但跳过端到端RL/大模型蒸馏路线，直击‘视觉反馈延迟’与‘策略重训成本高’两大工业落地痛点",
+          "problem": "现有视觉驱动全身操作方法要么依赖计算昂贵的在线视觉强化学习，要么将视觉压缩为低频指令导致动态交互滞后；而纯本体感觉控制器又无法响应物体位置/接触时机等视觉关键信号。",
+          "method": "CURRY不重训整个策略，而是：① 先训一个无物体、仅靠本体感觉跟踪参考运动的稳定基础控制器；② 再用带物体状态的‘特权教师’策略在仿真中生成交互动作；③ 将教师动作与基础动作之差作为监督信号，用行为克隆训练一个轻量残差网络——该网络只输入四帧深度图+本体感觉，输出29维关节位置偏移量。",
+          "results": "在仿真中完成pick-and-place、catch-and-throw、single-hand dribbling三任务；实机部署pick-and-place与catch-and-throw于Unitree G1；控制频率达50Hz；摘要明确指出‘outperforms strong baselines’并强调‘higher task success rates and greater training efficiency’（未给具体数值，故不编造）；消融实验覆盖BC/DAgger/RL及不同backbone。",
+          "limitations": "单手运球任务仅限仿真，未实机验证；未开源训练数据与完整训练代码（仅提供inference code），复现闭环训练流程困难；仍依赖‘特权教师’在仿真中生成高质量残差标签，未解决真实场景中无物体状态监督的问题；未突破‘视觉作为残差’这一范式本身，属工程化深化而非范式创新。",
+          "significance_take": "显著推进——它首次将‘残差视觉修正’从机械臂/轮式平台可靠迁移到高自由度人形全身协调控制，并在真机上验证了50Hz深度图闭环的可行性，为具身智能提供了可插拔、低侵入、易调试的视觉增强路径。",
+          "who_should_read": "做机器人控制/具身学习的工程师应读，能直接借鉴其‘基础策略+残差视觉模块’分层架构设计与sim2real部署链路。",
+          "verdict": "必读——它用极简假设（视觉=修正量）和扎实工程（真机50Hz+三任务+消融全）证明了残差范式的鲁棒上限，是当前最接近产品级视觉-全身控制的实证方案。",
+          "_llm": "qwen-plus"
+        }
+      },
+      {
+        "arxiv_id": "2612.09076",
+        "title": "PowerVLA: A Progress-Guided and Execution-Aware Vision-Language-Action Framework for Power Distribution Operations",
+        "published": "2026-12-05",
+        "first_seen": "2026-12-09",
+        "url": "https://arxiv.org/abs/2612.09076",
+        "pdf_url": "https://arxiv.org/pdf/2612.09076",
+        "thumb": "assets/thumbs/2612.09076.jpg",
+        "venue": "",
+        "domain": "embodied_ai",
+        "best_route": "vla",
+        "org": "北京人形机器人创新中心",
+        "country": "CN",
+        "significance": 78,
+        "significance_reason": "真机多平台（轮式+双足）、多任务类型（精细操作/长流程SOP/工具巡检）、有消融（w/o Offline RL降12pp）、对比6个强基线（超Fast-WAM 31pp），但未开源代码/模型，且未证明跨场景泛化（仅限配网设备），未达RT-2级里程碑，属扎实重磅贡献。",
+        "merit": 95.0,
+        "hot": 0.0,
+        "combo": 75.4,
+        "rank_tier": "S",
+        "rank_why": "专为电力配网带电作业设计的系统，在真机上完成了多种高危电力操作任务，具有明确的实际应用价值。",
+        "hf_upvotes": 0,
+        "tier": "heavy",
+        "tldr": "提出一个叫PowerVLA的机器人系统，专用于电力配网带电作业，它用视觉语言模型理解指令，协调机械臂和灵巧手做精细操作（如拧旋钮、插拔插头），并实时监测任务进度（比如‘已转了70%’），再用这个进度信号去优化离线训练策略，最终在真实人形机器人上完成多种高危电力操作，平均成功率90%。",
+        "deep": {
+          "hook": "用任务进度信号统一监控+优化，90%成功率真机完成带电作业",
+          "why_now": "继RT-2、VoxPoser、OpenVLA后，首个将‘可解释进度建模’深度耦合进VLA闭环的工业级系统；踩中电力AI巡检从‘能看’到‘敢干’的关键跃迁节点",
+          "problem": "电力配网带电作业要求零容错：既要灵巧手+机械臂协同（如旋钮+插拔），又要严格遵循SOP步骤；现有VLA模型无法显式建模操作进度，导致策略无法感知‘做到哪一步了’，更难利用低质历史轨迹提升鲁棒性；高压环境又禁止在线RL试错。",
+          "method": "PowerVLA三模块协同：① Dexterous VLA主干——联合建模臂/手7+6自由度动作生成；② 进度执行专家+状态机——从视觉和本体数据实时推断结构化进度（如‘旋钮已转65%’）；③ 进度驱动的离线优化——用进度信号重标定历史轨迹并做价值引导的策略更新，替代在线RL。",
+          "results": "在真实轮式+双足人形机器人上测试：平均成功率90%；覆盖 knob switching / plug insertion / tool inspection 等多类任务；超最强外部基线Fast-WAM 31个百分点；消融显示移除Offline RL模块导致性能下降12个百分点。",
+          "limitations": "未开源代码/模型；所有实验仅限配网设备场景（无跨设备/跨厂商泛化验证）；进度专家依赖手工定义的状态机与阈值，未验证其在光照/污损/新工具下的鲁棒性；未报告单步延迟或端到端推理时延，实时性存疑。",
+          "significance_take": "属显著推进（not just incremental）：首次将‘可量化进度’从监控层提升为策略优化的一等公民，绕过在线RL风险的同时打通了‘执行反馈→策略进化’闭环，在高安全约束领域开辟了VLA落地新范式。",
+          "who_should_read": "做工业具身智能的工程师读它学如何设计可解释执行信号，做VLA的研究者读它看进度建模如何反哺离线策略优化。",
+          "verdict": "必读——它是少有把‘安全硬约束’转化为方法论创新，并在真机多平台实证有效的VLA工作，不是玩具Demo，是能上杆作业的系统。",
+          "_llm": "qwen-plus"
+        }
+      }
     ]
   },
   "featured_ids": [
@@ -17489,8 +17599,11 @@
     "2612.05026",
     "2612.05086",
     "2612.05206",
-    "2612.05720"
+    "2612.05701",
+    "2612.05720",
+    "2612.06923",
+    "2612.09076"
   ],
-  "latest": "2026-12-08",
-  "generated_at": "2026-12-08 12:21 UTC"
+  "latest": "2026-12-09",
+  "generated_at": "2026-12-09 12:51 UTC"
 }
