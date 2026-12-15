@@ -17601,6 +17601,116 @@
           "_llm": "qwen-plus"
         }
       }
+    ],
+    "2026-12-15": [
+      {
+        "arxiv_id": "2612.17766",
+        "title": "Rethinking Exploration in Online RL with Diffusion-Based Robot Policies",
+        "published": "2026-12-10",
+        "first_seen": "2026-12-15",
+        "url": "https://arxiv.org/abs/2612.17766",
+        "pdf_url": "https://arxiv.org/pdf/2612.17766",
+        "thumb": "assets/thumbs/2612.17766.jpg",
+        "venue": "",
+        "domain": "embodied_ai",
+        "best_route": "vla",
+        "org": "Inria, École normale supérieure, CNRS, PSL Research University",
+        "country": "FR",
+        "significance": 82,
+        "significance_reason": "真机+多仿真基准+多策略（WAM/VLA）+完整消融+与主流RL方法对比，证明结构化输出扰动是解决扩散策略RL探索失效的关键；但未开源数据/模型，且未挑战长期开放难题（如零样本泛化或跨机体迁移），属扎实重磅推进",
+        "merit": 100.0,
+        "hot": 0.0,
+        "combo": 79.4,
+        "rank_tier": "S",
+        "rank_why": "在真实机器人上展示了显著的性能提升，并提供了详细的实验验证和消融分析。",
+        "hf_upvotes": 0,
+        "tier": "heavy",
+        "tldr": "给扩散模型驱动的机器人策略加了一套结构化探索方法：不在扩散过程中乱扰动，而是在最终动作输出上加持续偏移，并只在任务早期短窗口内扰动，从而在仿真和真机上显著提升稀疏奖励下的成功率",
+        "deep": {
+          "hook": "给扩散机器人策略加‘定向探索’：不在去噪链里乱扰动，而是在动作输出端加短时、连贯、结构化偏移",
+          "why_now": "紧接2023–2024年Diffusion Policy（如RT-1-Diff, VLA-Diff）与GRPO类在线RL微调热潮，首次系统指出‘扩散过程内探索’是伪命题，并用真机+多基准实证推翻主流做法",
+          "problem": "扩散类机器人策略在RL微调时探索效率极低：去噪链中每步加噪导致行为不可控、动作块间不连贯、扰动贯穿整段episode，稀疏奖励下几乎无法发现有效轨迹；现有方法把探索‘塞进’高维隐空间，却忽视动作输出才是策略真正可执行的接口",
+          "method": "PACE-GRPO不碰扩散模型内部去噪逻辑，而是在最终动作块（7维位姿+夹爪）上施加三重结构化扰动：①只扰动输出空间（保持去噪确定性）；②对整块动作施加同一偏移，并跨块延续（保证时序一致性）；③仅在episode前T=15步内启用扰动（窗口限制，避免后期破坏已收敛行为）；底层仍基于GRPO框架做策略更新",
+          "results": "在RoboCasa、LIBERO-Plus、DexSuite三大仿真基准及真实WAM机械臂上均超越SOTA；真机实验覆盖平行夹爪与灵巧手；消融验证三要素各自贡献；相比纯模仿学习基线，提升幅度显著大于Prior RL方法（摘要明确对比）",
+          "limitations": "未开源模型与数据；所有实验均在单机体（WAM）和预设任务分布内完成，未测试跨机器人迁移或零样本泛化；‘窗口长度T=15’为经验设定，未做鲁棒性分析或自适应机制",
+          "significance_take": "属显著推进：不是小修小补，而是重构了扩散策略RL微调的探索范式——从‘在隐空间里猜’转向‘在动作接口上导’，为后续所有扩散/流匹配类具身策略的在线学习提供了可复用、可解释、真机验证的探索设计模板",
+          "who_should_read": "所有正在用Diffusion/Flow Matching做机器人策略、并卡在RL微调探索阶段的工程师与研究者，能直接复用PACE的扰动结构与窗口策略",
+          "verdict": "必读：它用扎实实验证伪了一个被默认的做法，并给出可即插即用的替代方案，且真机结果排除了仿真幻觉",
+          "_llm": "qwen-plus"
+        }
+      },
+      {
+        "arxiv_id": "2612.17181",
+        "title": "3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications",
+        "published": "2026-12-10",
+        "first_seen": "2026-12-14",
+        "url": "https://arxiv.org/abs/2612.17181",
+        "pdf_url": "https://arxiv.org/pdf/2612.17181",
+        "thumb": "assets/thumbs/2612.17181.jpg",
+        "venue": "",
+        "domain": "embodied_ai",
+        "best_route": "world_model",
+        "org": "Halley-Lab",
+        "country": "CN",
+        "significance": 68,
+        "significance_reason": "是高质量领域奠基性综述（非技术突破），首次系统整合8类可执行3D表示、暴露4大评测漏洞、提出反事实编辑验证协议；但无新模型、无实验验证、无开源代码/模型，未达到WM级里程碑门槛。",
+        "merit": 41.6,
+        "hot": 94.9,
+        "combo": 77.4,
+        "rank_tier": "B",
+        "rank_why": "",
+        "hf_upvotes": 116,
+        "tier": "notable",
+        "tldr": "这篇论文不是提出新模型或算法，而是系统性地梳理和定义了‘3D编码’这个新兴方向：把3D内容（几何、材质、动画、物理行为等）统一表示为可执行程序（如CadQuery脚本、GLSL着色器、URDF关节定义等），并建立首个覆盖8类程序形态、50个数据集、71个评测基准的完整框架。",
+        "deep": {
+          "hook": "首次将3D内容统一定义为‘可执行程序’，并系统构建8类表示、50个数据集、71个基准的完整框架",
+          "why_now": "紧随NeRF/3DGS/世界模型爆发期之后，直击生成式3D‘不可编辑、难仿真、无法制造’的结构性瓶颈；与2024年Code World Models、Video-LLM+physics、URDF-LLM等多线工作形成概念锚点",
+          "problem": "当前3D生成模型（如3DGS、NeRF）输出静态、黑盒化表示，导致编辑依赖重采样、仿真需手动重建、制造需人工转译——三维内容生产链存在‘表达断层’。各社区（CAD、图形学、机器人、WebGL）各自用不同程序形态建模，却无统一语义、评测或接口",
+          "method": "提出P(S,θ)统一形式化：S为程序结构（如CadQuery语法树/URDF schema），θ为参数；建立首个覆盖8类可执行3D表示（从参数化CAD到世界状态转移脚本）的分类法；系统梳理50个分散数据集并归因其偏差；设计反事实编辑协议（如修改齿轮齿数后验证运动学一致性），而非仅比对渲染结果",
+          "results": "明确列出50个数据集（含ShapeNet-CAD、URDF-Zoo、ShaderToy-1K等）和71个评测基准；指出4类普遍存在的评测漏洞（如‘execution filtering’导致只报成功样本分数）；提出反事实协议作为新验证标准，但全文无实验数据或模型实现",
+          "limitations": "零实证验证：无任何模型训练/推理结果，未运行哪怕一个CadQuery脚本或URDF仿真；所有‘评测漏洞’分析基于文献复述，未做跨基准重测；未开源数据索引或协议实现，仅提供项目页链接；分类法中‘world-state transitions’等类别缺乏明确定界与示例",
+          "significance_take": "范式级奠基：不是增量改进，而是首次将‘3D=程序’从隐含共识升格为可操作研究纲领——类似2012年AlexNet之于深度视觉的符号化转折，为后续3D-LLM、可执行世界模型提供元框架",
+          "who_should_read": "所有从事3D生成、具身智能、机器人仿真、工业软件AI化的研究者，能立刻获得可复用的数据集地图、避坑指南与问题定义模板",
+          "verdict": "必读——它不解决具体问题，但帮你判断哪些问题值得解决、用什么语言描述、拿什么数据验证",
+          "_llm": "qwen-plus"
+        }
+      },
+      {
+        "arxiv_id": "2612.17870",
+        "title": "Gesture-in-the-Loop: Continuous and Compositional Human-Robot Interaction with Vision-Language-Action Policies",
+        "published": "2026-12-11",
+        "first_seen": "2026-12-15",
+        "url": "https://arxiv.org/abs/2612.17870",
+        "pdf_url": "https://arxiv.org/pdf/2612.17870",
+        "thumb": "assets/thumbs/2612.17870.jpg",
+        "venue": "",
+        "domain": "embodied_ai",
+        "best_route": "vla",
+        "org": "中国移动（杭州）信息技术有限公司",
+        "country": "CN",
+        "significance": 82,
+        "significance_reason": "真机多平台、多骨干、跨三类交互场景（重定向/组合/联合语义-物理切换）的系统性评测，首次实证揭示VLA模型存在显著‘能力-适应力鸿沟’，并验证异步执行与Smooth Velocity对响应性的关键提升（+41.7pp任务完成率），证据扎实但未开源代码/模型。",
+        "merit": 95.0,
+        "hot": 0.0,
+        "combo": 75.4,
+        "rank_tier": "S",
+        "rank_why": "提出了一种新的交互范式，真机实验表明其有效性，并进行了详细的实验验证。",
+        "hf_upvotes": 0,
+        "tier": "heavy",
+        "tldr": "提出一种叫Gesture-in-the-Loop（GiL）的新交互范式：人类在机器人执行过程中用自然手势实时修正任务（换目标/换动作/追手），VLA模型不靠手势分类器或技能路由，仅靠原子级示范微调就能在线切换和组合动作，且在真机上实测了2608个交互单元。",
+        "deep": {
+          "hook": "人类边比划边改指令，机器人实时接招不卡顿——首个真机验证的‘手势在环’VLA交互范式",
+          "why_now": "继RT-2、OpenVLA等静态任务VLA模型爆发后，该文直击其最大盲区：执行中意图漂移与物理扰动下的动态适应；同期ICRA'24/CoRL'24多篇工作正争论‘是否需显式技能模块’，此文用原子微调+异步执行给出强反例",
+          "problem": "现有VLA模型擅长完成预设任务，但人类真实协作是连续流：伸手中途改目标、追着移动手调整抓取、组合多个手势触发新动作序列。当前方法依赖手势分类器或符号化技能路由，引入延迟、错误传播与泛化瓶颈，且几乎全在仿真中验证。",
+          "method": "提出Gesture-in-the-Loop（GiL）范式：不训练手势识别器，也不设计技能调度逻辑；仅用独立原子动作（如‘抓杯’‘推盒’）的少量示范微调统一VLA策略；运行时将RGB+语言+本体状态输入模型，输出50步关节序列块；通过异步推理（前一块未执行完即算下一块）和Smooth Velocity约束的PD动作拼接实现低延迟响应。",
+          "results": "在GiL-Bench上实测2608个真机交互单元：4个VLA骨干中，mid-execution手势切换成功率81.3%–95.3%，无重置四手势组合成功率70.8%–87.5%；异步执行使任务完成率提升+41.7pp；揭示‘能力-适应力鸿沟’：两模型静态抓取成功率同为82.3%，但中途重定向成功率相差28.3pp。",
+          "limitations": "未开源代码与模型；所有实验基于定制机械臂（非标准UR/Franka），硬件复现门槛高；未提供消融实验证明‘原子微调’本身优于其他微调方式（如LoRA适配器）；未测试跨物体/跨场景零样本泛化，仅报告‘未见于微调的序列’上的表现。",
+          "significance_take": "范式级推进：首次将‘连续交互适应性’确立为VLA核心能力维度，并证伪‘必须依赖手势识别+技能路由’的主流假设；其原子微调+异步执行路径，为轻量、低延迟、端到端具身交互提供了可工程化的替代路线。",
+          "who_should_read": "做VLA策略部署的工程师应读——拿走异步chunk stitching和Smooth Velocity动作拼接的实操方案；做人机交互的研究者应读——获得首个真机验证的连续手势引导评测基准GiL-Bench及‘能力-适应力鸿沟’实证。",
+          "verdict": "必读：它用扎实真机数据撕开了VLA从‘能做任务’到‘能陪人做事’的关键裂口，且所有结论均可被GiL-Bench复现检验。",
+          "_llm": "qwen-plus"
+        }
+      }
     ]
   },
   "featured_ids": [
@@ -18167,8 +18277,11 @@
     "2612.16581",
     "2612.16866",
     "2612.17172",
-    "2612.17541"
+    "2612.17181",
+    "2612.17541",
+    "2612.17766",
+    "2612.17870"
   ],
-  "latest": "2026-12-14",
-  "generated_at": "2026-12-14 15:46 UTC"
+  "latest": "2026-12-15",
+  "generated_at": "2026-12-15 20:39 UTC"
 }
