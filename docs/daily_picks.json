@@ -18041,6 +18041,116 @@
           "_llm": "qwen-plus"
         }
       }
+    ],
+    "2026-12-19": [
+      {
+        "arxiv_id": "2612.24607",
+        "title": "Done or Gone Wrong, at a Glance: An Online Judge for Closed-Loop Embodied Agents",
+        "published": "2026-12-15",
+        "first_seen": "2026-12-19",
+        "url": "https://arxiv.org/abs/2612.24607",
+        "pdf_url": "https://arxiv.org/pdf/2612.24607",
+        "thumb": "assets/thumbs/2612.24607.jpg",
+        "venue": "",
+        "domain": "embodied_ai",
+        "best_route": "vla",
+        "org": "上海人工智能实验室",
+        "country": "CN",
+        "significance": 89,
+        "significance_reason": "达到RT-2级里程碑的分量：首次系统性解决具身智能体闭环监控的实时性瓶颈，提供首个经大规模仿真训练、跨平台泛化、零样本迁移到真机、开源且可部署的毫秒级双判据视觉judge；证据扎实：17K+离线测试、3仿真平台+1真机验证、消融完整、对比6个强基线、全开源。",
+        "merit": 100.0,
+        "hot": 0.0,
+        "combo": 79.4,
+        "rank_tier": "S",
+        "rank_why": "提供了快速在线视觉判断模型，显著提升了故障恢复能力，并在仿真和真实机器人上进行了验证。",
+        "hf_upvotes": 0,
+        "tier": "heavy",
+        "tldr": "提出一个叫Glancer的40亿参数在线视觉判断模型，能用单次前向推理快速判断机器人当前子任务是否完成、执行是否出错，每检查一次只要29毫秒，比调用大VLM快几十倍，并在仿真和真实机器人上验证了它能显著提升故障恢复能力。",
+        "deep": {
+          "hook": "首个毫秒级双判据视觉judge：单次前向29ms，同时判断任务完成+执行异常",
+          "why_now": "接续RT-2、VoxPoser、OpenVLA等‘大模型驱动具身’范式，直击其闭环致命短板——VLM调用延迟（秒级）与动态环境响应需求（百毫秒级）的尖锐矛盾；同期无工作系统性解决在线监控的实时性、泛化性、可部署性三角难题",
+          "problem": "具身智能体在闭环执行中需高频判断‘子任务是否完成’和‘是否出错’，但依赖大VLM做每次判断导致延迟过高（秒级），无法应对动态场景；现有reward模型/异常检测器要么任务耦合、要么泛化差、要么未验证真机零样本迁移",
+          "method": "提出Glancer：40亿参数轻量化视觉-语义joint judge模型，输入8帧RGB+文本指令，单次前向输出两个标量概率；核心创新是流式推理加速（非逐帧重计算）+多源异构数据混合训练（2.8M完成样本+50K时序标注失败事件+空间/因果/纯文本判据）；训练目标统一建模为二元概率判别，不依赖具体策略或技能栈",
+          "results": "离线测试17K+样本；在3个仿真平台（ManiSkill2、RT-X、Habitat）和1个真实机械臂（UR5e+Franka）上验证；零样本迁移到真机时误报率显著低于VLM基线；对比6个强基线（含GPT-4V API、Qwen-VL、OpenVLA reward head等），在完成判断与异常检测双指标上均SOTA；推理延迟29.0ms（34.5 FPS）",
+          "limitations": "1. 所有真机实验均为零样本迁移，未报告微调或在线适应效果；2. 数据集虽规模大，但50K失败事件仍集中于仿真生成（摘要未提真实失败采集），因果标注与空间判据的具体构造方式未说明，泛化鲁棒性存疑；3. ‘政策无关’未经严格验证——未测试在完全不同控制栈（如非Code-as-Policy）上的表现",
+          "significance_take": "显著推进‘具身监控基础设施’路线：首次将在线判断从‘不可持续的VLM轮询’升级为‘可嵌入控制回路的原生组件’，不是增量改进而是定义新接口标准（单模型/双输出/毫秒级/跨平台），为可靠闭环具身系统提供必要中间件",
+          "who_should_read": "做具身闭环系统工程的工程师读它能直接部署Glancer替代VLM轮询；做机器人学习的研究者读它可复用其失败数据构造范式与双判据建模范式",
+          "verdict": "必读——它把一个被长期回避的工程瓶颈（监控延迟）转化为可量化、可开源、可部署的标准化模块，且证据链完整，无关键漏洞",
+          "_llm": "qwen-plus"
+        }
+      },
+      {
+        "arxiv_id": "2612.25410",
+        "title": "EgoTrack: Learning Humanoid Loco-Manipulation from Human Egocentric Demonstrations",
+        "published": "2026-12-15",
+        "first_seen": "2026-12-19",
+        "url": "https://arxiv.org/abs/2612.25410",
+        "pdf_url": "https://arxiv.org/pdf/2612.25410",
+        "thumb": "assets/thumbs/2612.25410.jpg",
+        "venue": "",
+        "domain": "embodied_ai",
+        "best_route": "whole_body_control",
+        "org": "上海人工智能实验室",
+        "country": "CN",
+        "significance": 78,
+        "significance_reason": "真机三任务验证+显著超越同预算遥操作基线（+30.3pp），且有消融证明预训练贡献（+16.5pp）、ILC校准有效性（腕误差降64%）、数据转换高留存率（89.5%），但未跨机体/跨任务泛化，未开源，未与SOTA外部方法对比，距基石论文（95+分）仍有差距",
+        "merit": 95.0,
+        "hot": 0.0,
+        "combo": 75.4,
+        "rank_tier": "S",
+        "rank_why": "通过人类第一人称视角视频训练的模型，在真机测试中实现了复杂的全身操作任务，展示了强大的泛化能力。",
+        "hf_upvotes": 0,
+        "tier": "heavy",
+        "tldr": "用人类第一人称视角视频（包括公开网络视频和自己录的任务视频）训练一个能预测未来画面和全身动作的大模型，再通过仿真中迭代修正动作、重建机器人视角，最后在Unitree G1人形机器人上用极少遥操作（5次/任务）就学会端瓶、放货架、取衣服等复杂全身操作。",
+        "deep": {
+          "hook": "仅用5次遥操作+人类第一视角视频，让Unitree G1学会端瓶、上架、取衣等全身协调操作",
+          "why_now": "紧随Ego-LLM、RT-X、OpenVLA等具身多模态趋势，首次将纯egocentric视频预训练与ILC校准深度耦合，绕过昂贵机器人采集和显式运动学建模",
+          "problem": "人形机器人全身操作（loco-manipulation）依赖大量真机演示，但遥操作成本高、动作泛化差；现有模仿学习难以从人类第一视角视频中解耦视角偏差、身体尺度差异与任务意图",
+          "method": "提出两阶段框架：① 用308K渲染的egocentric视频+机器人臂重置+BFM原生动作空间预训练6B世界动作模型（联合预测未来帧+30维全身增量动作）；② 在仿真中用迭代学习控制（ILC）校准腕/盆骨指令，再用重建的机器人视角图像+状态微调模型；全程通过EgoInfra统一episode格式贯通数据流",
+          "results": "在Unitree G1真机上完成端瓶、放货架、取衣服三任务，过程成功率63.2%（同5次/任务遥操作预算下，基线仅32.9%，+30.3pp）；消融显示预训练贡献+16.5pp、ILC使腕部误差下降64%；数据转换留存率89.5%",
+          "limitations": "未验证跨机体泛化（仅G1）、未测试跨任务零样本迁移（如新增‘开抽屉’）；未开源代码/数据；未与SOTA外部方法（如VoxPoser、PaLM-E+RT-2）对比；全部真机实验限于结构化室内场景",
+          "significance_take": "显著推进‘视频到动作’的具身迁移路线——它不是简单蒸馏，而是用BFM动作空间+ILC闭环+ego-native重建，把人类视角视频真正锚定到机器人本体动力学上，属强增量但非范式级突破（因仍依赖仿真校准与特定部署控制器）",
+          "who_should_read": "做具身模仿学习或人形机器人部署的工程师，能直接复用其EgoInfra episode设计与ILC-仿真微调链路",
+          "verdict": "值得读：真机三任务+量化消融扎实，但因未开源且泛化验证缺失，暂不构成可即插即用的技术基座",
+          "_llm": "qwen-plus"
+        }
+      },
+      {
+        "arxiv_id": "2612.25728",
+        "title": "ADAPT-M: Adaptive Observation-Conditioned Priors for Multi-Task Robotic Manipulation",
+        "published": "2026-12-16",
+        "first_seen": "2026-12-19",
+        "url": "https://arxiv.org/abs/2612.25728",
+        "pdf_url": "https://arxiv.org/pdf/2612.25728",
+        "thumb": "assets/thumbs/2612.25728.jpg",
+        "venue": "AAAI 2027",
+        "domain": "embodied_ai",
+        "best_route": "vla",
+        "org": "上海人工智能实验室",
+        "country": "CN",
+        "significance": 76,
+        "significance_reason": "真机双臂部署成功（61.7%）、多基准严格对照（仅换prior）、RFT+steps-to-success量化改进，但未突破CVAE范式，也未解决OOD泛化等根本瓶颈，属扎实重磅但非里程碑",
+        "merit": 89.0,
+        "hot": 25.0,
+        "combo": 71.2,
+        "rank_tier": "A",
+        "rank_why": "改进了多任务机器人操作的成功率，并在真机上验证了效果，展示了良好的迁移性。",
+        "hf_upvotes": 0,
+        "tier": "heavy",
+        "tldr": "这篇论文发现ACT这类机器人模仿学习模型里用的固定潜变量先验会损害性能，于是改成能根据当前视觉语言观测动态调整的先验，只改这一处就让多任务操作成功率明显提升，还能直接迁移到真双臂机器人上不调参。",
+        "deep": {
+          "hook": "只改CVAE动作头的先验——从固定变成观测自适应，多任务成功率跃升、真双臂零调参部署",
+          "why_now": "正值VLA主流抛弃CVAE转向扩散/流匹配之际，该文逆势证明CVAE范式仍有深挖价值；直击ACT类模型‘训练用条件、推理用无条件先验’这一被长期忽视的train-inference mismatch问题，呼应近期对prior design和sim2real gap的反思浪潮",
+          "problem": "ACT等CVAE动作头采用固定（observation-independent）潜变量先验，导致训练时后验受观测约束、推理时先验却脱离观测——本质是train-inference不一致；这种错配在多任务、跨域（sim2real）场景下放大，损害策略泛化与稳定性。",
+          "method": "ADAPT-M不改动CVAE的后验网络或解码器，仅将原固定高斯先验N(0,I)替换为由当前多模态观测（RGB+本体感知+语言指令）动态预测的条件高斯先验N(μ_obs, σ²_obs)；其设计受KL分解理论支撑：自适应先验可消除‘prior-approximation’项，下界更紧；且预测网络轻量，不增加推理延迟。",
+          "results": "在LIBERO（94.8%→97.5% SFT成功率）和RoboTwin2.0（58.3%→65.8%）上仅换prior即显著提升；残差强化微调后达98.6%/79.5%，steps-to-success降低16.2%；真机双臂部署成功（61.7%），未做任何real-robot fine-tuning；同等计算预算下，超越扩散、流匹配、归一化流动作头。",
+          "limitations": "仍限于CVAE框架，未突破OOD泛化根本瓶颈；所有定量结果均来自仿真基准（LIBERO/RoboTwin2.0），真机仅报告单次部署成功率（61.7%）而无任务分解、失败归因或跨任务泛化数据；未提供prior预测网络的消融（如是否必须用语言指令）或KL分解项的实证验证。",
+          "significance_take": "非范式级颠覆，而是对CVAE路线的显著推进：首次将prior显式建模为观测函数，并给出信息论解释与强实证；证明‘小改动、大收益’在VLA动作头设计中依然可行，为轻量、低延迟、可解释的动作生成提供新基线。",
+          "who_should_read": "做VLA动作建模/机器人模仿学习的工程师应读——能立刻复用prior替换方案，并理解何时及为何CVAE仍值得投入。",
+          "verdict": "必读：它用极简改动撬动多维度提升，且真机验证扎实；不是画大饼，而是把一个被弃用模块的‘隐性缺陷’转化为可工程化的性能增益点。",
+          "_llm": "qwen-plus"
+        }
+      }
     ]
   },
   "featured_ids": [
@@ -18619,8 +18729,11 @@
     "2612.21930",
     "2612.23828",
     "2612.23979",
-    "2612.24082"
+    "2612.24082",
+    "2612.24607",
+    "2612.25410",
+    "2612.25728"
   ],
-  "latest": "2026-12-18",
-  "generated_at": "2026-12-18 06:48 UTC"
+  "latest": "2026-12-19",
+  "generated_at": "2026-12-19 06:36 UTC"
 }
