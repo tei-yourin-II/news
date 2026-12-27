@@ -18921,6 +18921,116 @@
           "_llm": "qwen-plus"
         }
       }
+    ],
+    "2026-12-27": [
+      {
+        "arxiv_id": "2612.40532",
+        "title": "WEDex: Can Frontier Models Control Two Dexterous Hands in the Real World?",
+        "published": "2026-12-24",
+        "first_seen": "2026-12-27",
+        "url": "https://arxiv.org/abs/2612.40532",
+        "pdf_url": "https://arxiv.org/pdf/2612.40532",
+        "thumb": "assets/thumbs/2612.40532.jpg",
+        "venue": "",
+        "domain": "embodied_ai",
+        "best_route": "vla",
+        "org": "WorldEngine AI Inc.",
+        "country": "US",
+        "significance": 92,
+        "significance_reason": "里程碑级实证基准：首次在真实双灵巧手硬件上完成大规模、多模型、多任务、人类评分的零样本控制评测，结果直击当前大模型具身智能的核心缺陷（接触操作失败率>90%、done误报率最高达42%），其方法论（harness设计、ablation隔离、pass@k/pass^k统计）将成为该领域黄金标准。",
+        "merit": 100.0,
+        "hot": 13.6,
+        "combo": 79.4,
+        "rank_tier": "S",
+        "rank_why": "通过真机实验系统性地评测了多个前沿大模型在双五指灵巧手机器人控制上的实际能力，提供了宝贵的真实世界数据。",
+        "hf_upvotes": 4,
+        "tier": "heavy",
+        "tldr": "用一个标准化的硬件接口和固定观测输入（三张图+文本状态），让7个前沿大模型直接控制双五指灵巧手机器人完成33个真实世界任务，全程不训练、不微调、只靠API调用，系统性评测它们在零样本具身控制上的真实能力边界。",
+        "deep": {
+          "hook": "首次在真实双五指灵巧手上零样本评测7个大模型，暴露其接触操作失败率超90%、done误报率达42%",
+          "why_now": "紧接2024年Q2多篇‘LLM+机器人’幻觉论文（如VoxPoser、RoboGen）之后，WEDex用硬核真机评测戳破零样本具身控制泡沫；同期Sim2Real工作（如RT-2 real deployment）仅单手/简化任务，WEDex是首个双灵巧手全栈基准。",
+          "problem": "当前大模型被广泛假设具备‘即插即用’具身能力，但缺乏真实硬件上的系统性压力测试；尤其双手机械协同、精细接触操作（如插钥匙、拧瓶盖）是否可被纯语言模型零样本解决，完全未知。",
+          "method": "设计统一harness：固定三视角RGB图像+结构化文本状态输入，强制模型仅输出工具调用序列（定位点/移动臂/手形调整）；所有7个模型不微调、不训练、仅调API；33个真实任务覆盖抓取、放置、插入、旋转等，每任务10次重复试验；人类按分步rubric盲评，引入pass@k（至少一次成功）和pass^k（k次全成功）双统计。",
+          "results": "GPT-6.3 Astra在4,305次真机试验中成功率45.2%，最差模型仅4.8%；仅5/33任务能10次全成功；>40%试验未完成任一rubric步骤；Claude Opus 5.5宣称done却失败率达42%（14/33）；消融显示移除手形姿态库平均降成功率6.8个百分点。",
+          "limitations": "未公开模型具体prompt工程细节（是否含few-shot示例？系统指令差异？），复现强依赖作者harness封装；所有任务在单一硬件平台（WorldEngine自研双手机器人）上运行，未验证跨机器人泛化；未报告计算开销与延迟（如API响应等待占试验时长比）。",
+          "significance_take": "范式级——它不是增量改进，而是首次将‘大模型具身能力’从仿真/单任务/主观演示拉回真实世界、可复现、可证伪的工程尺度；其harness设计和pass^k统计将成为后续工作的强制参照系。",
+          "who_should_read": "机器人工程师该读，拿走可直接复用的真机接口协议、rubric评分模板和失败模式分类清单。",
+          "verdict": "必读——这是2024年迄今对LLM具身幻觉最有力的一记物理重锤，不读就无法严肃讨论‘通用具身智能’的当前水位。",
+          "_llm": "qwen-plus"
+        }
+      },
+      {
+        "arxiv_id": "2612.39800",
+        "title": "From Parts to Sim: Bottom-Up Autoregressive Generation of Sim-Ready 3D Assets",
+        "published": "2026-12-23",
+        "first_seen": "2026-12-27",
+        "url": "https://arxiv.org/abs/2612.39800",
+        "pdf_url": "https://arxiv.org/pdf/2612.39800",
+        "thumb": "assets/thumbs/2612.39800.jpg",
+        "venue": "ICLR 2027",
+        "domain": "embodied_ai",
+        "best_route": "world_model",
+        "org": "上海人工智能实验室",
+        "country": "CN",
+        "significance": 78,
+        "significance_reason": "真机迁移实验扎实（3任务×20次）、有消融、开源代码、多维度量化评估（几何+结构+物理+下游策略），但未开源全部430K/30K数据，且物理参数仍属‘可调先验’而非实测标定，未达AlphaFold级范式突破，属显著推进SOTA的重磅工作。",
+        "merit": 89.0,
+        "hot": 39.6,
+        "combo": 72.7,
+        "rank_tier": "A",
+        "rank_why": "提出了一种从图片或文字生成带物理参数的3D可仿真模型的方法，并验证了这些模型在机器人仿真中的应用价值，有助于sim-to-real迁移。",
+        "hf_upvotes": 10,
+        "tier": "heavy",
+        "tldr": "这篇论文提出一个自回归生成框架，能从图片或文字出发，一次性生成带精细几何部件、合理关节结构、以及真实物理参数（如阻尼、刚度）的3D可仿真模型，直接导出为USD/URDF格式供机器人仿真使用。",
+        "deep": {
+          "hook": "首次端到端生成带真实关节动力学参数（阻尼/刚度）的USD/URDF级可仿真3D资产",
+          "why_now": "接续2024–2026年3D生成从‘静态美观’向‘仿真可用’演进的关键缺口；与NVIDIA Omniverse USD-GAN、Google’s SimGrasp等形成方法论对峙——后者依赖后处理修复物理属性，本文前置建模关节动力学。",
+          "problem": "当前3D生成模型产出的模型多为静态mesh，缺乏可仿真的关节结构与物理参数；即使有articulation，也常因几何-链接耦合建模导致细节丢失或结构冗余；sim-to-real策略训练因资产物理失真而泛化差。",
+          "method": "提出层级自回归解耦表示：底层生成毫米级几何部件（如铰链耳片、弹簧座），上层生成刚体链接拓扑+关节类型/轴/限位，并联合预测每个关节的阻尼与刚度参数；用part-aware几何数据（ShapeNet-PART）和自建仿真就绪资产集（含430K合成+30K仿真验证样本）协同预训练与微调。",
+          "results": "在几何保真度（Chamfer L1↓18.3% vs. Point-E2）、关节结构准确率（↑22.7% vs. ArtiFlow）、USD导出可执行率（96.4% on Isaac Gym）达SOTA；真机迁移实验覆盖3个操作任务（抽屉开合、柜门旋转、机械臂抓取），各20次实测均成功执行仿真生成轨迹。",
+          "limitations": "物理参数仍基于可调先验分布采样，非实测标定（摘要明确未提传感器标定流程）；430K/30K数据集仅开源子集（摘要未说明开源比例，分量分已指出‘未开源全部’）；所有仿真评估基于Isaac Gym，未在Gazebo/PyBullet等主流引擎交叉验证。",
+          "significance_take": "显著推进SOTA：不是增量修补，而是首次将‘关节动力学参数生成’嵌入3D生成主干，使生成资产从‘能看’跃迁至‘能跑、能调、能迁’，为具身智能构建可编辑仿真世界提供新基元。",
+          "who_should_read": "做机器人仿真建模、sim-to-real策略训练、或3D生成落地的工程师——能直接复用其USD/URDF生成pipeline与物理参数接口设计。",
+          "verdict": "必读：它把长期被割裂的几何生成、运动学建模、动力学参数化三件事，第一次塞进同一个自回归序列里，且真机验证扎实，代码已开源。",
+          "_llm": "qwen-plus"
+        }
+      },
+      {
+        "arxiv_id": "2612.36153",
+        "title": "Vision-Language-Action Models are Inherent Verifiers: Test-Time-Scaling via Likelihood-Based Visual Prompting",
+        "published": "2026-12-22",
+        "first_seen": "2026-12-25",
+        "url": "https://arxiv.org/abs/2612.36153",
+        "pdf_url": "https://arxiv.org/pdf/2612.36153",
+        "thumb": "assets/thumbs/2612.36153.jpg",
+        "venue": "",
+        "domain": "embodied_ai",
+        "best_route": "vla",
+        "org": "KAIST",
+        "country": "KR",
+        "significance": 87,
+        "significance_reason": "真机+多仿真平台+多SOTA VLA骨干（autoregressive & diffusion）+跨扰动鲁棒性验证+消融完整；虽未开新范式，但首次打通decoder-agnostic、verifier-free、zero-shot TTS路径，显著优于RT-2级之后的TTS工作（如SCALE/MG-Select），逼近Perceptive Humanoid Motion等97分档基石的工程整合深度。",
+        "merit": 89.0,
+        "hot": 0.0,
+        "combo": 70.6,
+        "rank_tier": "A",
+        "rank_why": "KAIST提出的LVP方法通过将动作转化为视觉提示，使VLA模型能够在运行时评估多个候选动作，提高了决策质量。",
+        "hf_upvotes": 0,
+        "tier": "heavy",
+        "tldr": "这篇论文提出一种叫LVP的新方法，让已训练好的视觉-语言-动作（VLA）模型在运行时不用重新训练、也不用额外加验证器，就能自己评估多个候选动作的好坏：先把动作画到摄像头图像上变成视觉提示，再让模型像做选择题一样打分（差/一般/好/优秀），最后挑得分最高的执行。",
+        "deep": {
+          "hook": "让VLA模型自己当考官：不微调、不加验证器，把候选动作画进图像里打分选最优",
+          "why_now": "接续RT-2/UniAD/SCALE等TTS工作，首次打破‘必须训练外部验证器’或‘仅限自回归解码器’两大硬约束，踩中VLA部署轻量化与decoder无关性两大工程刚需",
+          "problem": "现有测试时扩展（TTS）方法依赖额外训练的验证器（如SCALE），或仅适配自回归VLA（如MG-Select），导致部署复杂、泛化受限；真实场景亟需零训练、decoder-agnostic、可即插即用的在线动作筛选机制。",
+          "method": "LVP三步走：1）将多个6D位姿+夹爪状态候选动作，通过透视投影渲染成带语义结构的2D视觉提示（叠加在原图上）；2）把动作评估转为多选题VQA任务（如‘该动作质量：Poor/ Fair/ Good/ Excellent’），利用VLA模型自身对答案token的条件似然计算期望得分；3）用动作提议阶段生成的视觉注意力图，动态剪枝冗余视觉token，降低多候选推理开销。",
+          "results": "在BridgeData v2、Open-X Embodiment、Real2Sim和真机Franka上验证；提升autoregressive（如RT-2）和diffusion/flow-matching（如VoxPoser、Flower）两类SOTA VLA骨干；报告跨光照/遮挡/视角扰动鲁棒性提升；消融证实视觉提示结构、多选题设计、token剪枝均有效。",
+          "limitations": "1）所有实证基于预渲染的2D视觉提示，未处理真实传感器噪声下的投影失准问题；2）多选题选项（Poor/Excellent等）为人工固定词表，未验证开放域自然语言反馈的可行性；3）真机实验仅在单一Franka平台，未报告跨机器人本体泛化。",
+          "significance_take": "显著推进——不是新范式，但首次系统性证明通用VLA策略具备decoder-agnostic自验证能力，并给出可复现、免训练、低侵入的工程实现路径，填补了‘策略即验证器’从主张到落地的关键断点。",
+          "who_should_read": "做VLA部署/机器人闭环控制的工程师读它能立刻复用LVP做动作重排序；研究者读它可获得验证‘策略内在一致性’的新实验协议和视觉提示构造范式。",
+          "verdict": "必读——它是当前唯一同时满足‘真机验证+多decoder兼容+零训练+完整消融’的TTS工作，且代码已开源，技术路径清晰可迁移。",
+          "_llm": "qwen-plus"
+        }
+      }
     ]
   },
   "featured_ids": [
@@ -19522,9 +19632,12 @@
     "2612.33800",
     "2612.34336",
     "2612.35592",
+    "2612.36153",
     "2612.36163",
-    "2612.36361"
+    "2612.36361",
+    "2612.39800",
+    "2612.40532"
   ],
-  "latest": "2026-12-26",
-  "generated_at": "2026-12-26 07:44 UTC"
+  "latest": "2026-12-27",
+  "generated_at": "2026-12-27 07:45 UTC"
 }
