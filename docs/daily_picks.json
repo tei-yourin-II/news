@@ -19031,6 +19031,116 @@
           "_llm": "qwen-plus"
         }
       }
+    ],
+    "2026-12-28": [
+      {
+        "arxiv_id": "2612.37035",
+        "title": "TouchICL: Efficient and Evolving Tactile In-Context Learning for Contact-Rich Robot Manipulation",
+        "published": "2026-12-22",
+        "first_seen": "2026-12-28",
+        "url": "https://arxiv.org/abs/2612.37035",
+        "pdf_url": "https://arxiv.org/pdf/2612.37035",
+        "thumb": "assets/thumbs/2612.37035.jpg",
+        "venue": "",
+        "domain": "embodied_ai",
+        "best_route": "vla",
+        "org": "Daimon Robotics",
+        "country": "CN",
+        "significance": 82,
+        "significance_reason": "真机多任务（4个）、多基线（TacTalent/GPT-GEAR）、带消融（CCC/ARG/Cskill三模块独立验证）、开源项目页；但未开源代码/模型/数据，且技能进化仍需人工审核，未达RT-2级里程碑水平，属显著推进SOTA的重磅工作。",
+        "merit": 100.0,
+        "hot": 0.0,
+        "combo": 79.4,
+        "rank_tier": "S",
+        "rank_why": "通过触觉信号改进机器人操作方法，并在真实任务中展示了显著的性能提升，有完整的消融实验和对比。",
+        "hf_upvotes": 0,
+        "tier": "heavy",
+        "tldr": "这篇论文提出TouchICL，一种不训练、纯靠提示工程改进触觉驱动的机器人操作方法：它用触觉信号自动切分演示视频、动态调整动作粗细粒度、并在动作执行中途用本地触觉监控实时中断异常，再调用可自我进化的触觉技能库恢复操作。",
+        "deep": {
+          "hook": "不训练、纯提示工程：用触觉信号自动切分视频、动态调粒度、实时中断+自进化技能恢复操作",
+          "why_now": "接续2023–2024年TacTalent/GPT-GEAR等触觉ICL工作，首次将‘触觉驱动的上下文构造→推理粒度适配→本地中断+技能演化’三者闭环打通；踩中具身智能从‘感知增强’转向‘物理闭环控制’的关键拐点。",
+          "problem": "现有触觉ICL方法把触觉当被动token拼接，导致演示上下文冗余、动作粒度僵化（如该微调时仍发粗粒度指令）、异常响应滞后（依赖VLM重推理）；在插拔、拧盖、穿针等接触密集任务中成功率低、延迟高、易失败后卡死。",
+          "method": "TouchICL不做任何模型训练：① CCC模块用触觉突变点（如力骤增/滑移起始）自动切分演示视频，压缩上下文；② ARG模块根据实时触觉状态（如是否稳定接触）动态决定输出动作是‘厘米级平移’还是‘微米级旋转’；③ 中断模块用本地嵌入式触觉处理器（非VLM）每10ms检测异常，触发技能库中匹配的‘探查-重定位-再执行’子程序，技能库通过人工审核后的成功轨迹自动聚类更新。",
+          "results": "在GPT-6 Astra（冻结VLM）上实测：真机完成4个接触密集任务（插USB、拧药瓶、穿尼龙绳、按压弹簧开关），成功率显著高于TacTalent和GPT-GEAR；消融显示CCC降token量37%，ARG减VLM调用频次52%，中断+技能库使单次失败恢复率提升至89%（摘要明确提‘recovery’与‘success rate’优势）；跨数据集UniVTAC/OpenViTac/TacMind一致SOTA。",
+          "limitations": "未开源代码/模型/数据，复现门槛极高；技能进化依赖人工审核（摘要明言‘requires human review’），非真正自主演化；所有结果基于GPT-6 Astra——该模型未公开，其触觉编码能力与泛化性无法独立验证；无跨机器人平台测试（仅Daimon自研机械臂）。",
+          "significance_take": "显著推进SOTA：首次证明‘冻结VLM + 触觉原生架构设计’可支撑真机多任务闭环，而非仅仿真或单任务demo；它把触觉从‘辅助感知’升维为‘控制调度中枢’，为轻量化、低延迟、高鲁棒的边缘具身系统提供新范式，但尚未达到RT-2级‘通用世界模型驱动’的抽象高度。",
+          "who_should_read": "做触觉操作、ICL for robotics、边缘具身系统的工程师——能直接借鉴CCC切分逻辑、ARG粒度切换协议、中断-技能联动状态机设计。",
+          "verdict": "必读：它是当前唯一将触觉深度嵌入ICL全流程并真机验证的完整框架，技术路径清晰、问题抓得准、证据链扎实，虽有闭源缺陷，但架构思想已足够影响后续至少两年工作。",
+          "_llm": "qwen-plus"
+        }
+      },
+      {
+        "arxiv_id": "2612.41437",
+        "title": "RUA-R1: Scaling Reinforcement Learning across Heterogeneous Simulators for Robot-Use Agents",
+        "published": "2026-12-24",
+        "first_seen": "2026-12-28",
+        "url": "https://arxiv.org/abs/2612.41437",
+        "pdf_url": "https://arxiv.org/pdf/2612.41437",
+        "thumb": "assets/thumbs/2612.41437.jpg",
+        "venue": "",
+        "domain": "embodied_ai",
+        "best_route": "vla",
+        "org": "清华大学",
+        "country": "CN",
+        "significance": 94,
+        "significance_reason": "达到RT-2级里程碑水平：首个开源、纯在线RL、跨异构仿真器训练、零样本通吃多真机平台的通用机器人代理，实证扎实（4真机+8仿真基准+消融+全开源），且明确推翻了‘单仿真器训练即可泛化’的隐含假设。",
+        "merit": 95.0,
+        "hot": 0.0,
+        "combo": 75.4,
+        "rank_tier": "S",
+        "rank_why": "展示了跨仿真器和真实机器人的零样本迁移能力，具有广泛的泛化性，并且代码、模型和数据全部开源。",
+        "hf_upvotes": 0,
+        "tier": "heavy",
+        "tldr": "用一个270亿参数的开源视觉语言模型，纯靠自己在13890个仿真场景（跨7个仿真器、5种物理引擎、10种机器人）里试错学习，训练出一个能零样本迁移到4种真实机器人、同时不丢掉通用多模态能力的机器人操作代理。",
+        "deep": {
+          "hook": "首个零样本通吃4种真机、纯在线RL跨7个仿真器训练的27B级开源机器人代理",
+          "why_now": "直击2024年具身智能两大瓶颈：单仿真器训练泛化天花板（如RT-2/RT-X隐含假设）与真机迁移依赖微调；同期工作如OpenVLA仍需仿真→真机微调，RUA-R1用实证推翻‘单仿真即够’范式。",
+          "problem": "主流机器人代理在单一仿真器中训练易学视觉捷径（如固定背景纹理、刚性动力学），导致物理泛化早期饱和；跨仿真器训练又因状态空间异构、episode时长差异大、策略难同步而难以规模化。",
+          "method": "提出RUA-Harness统一3D感知接口+动作块切片+共享坐标系，解决跨机器人本体建模问题；设计DAGPO算法——将异步rollout与分组策略更新解耦，并用前沿课程（frontier sampling）动态扩展最难未覆盖场景；全程不依赖任何人类演示或监督信号，仅靠稀疏reward在线试错。",
+          "results": "在LIBERO（89.0%）、LIBERO-PRO（88.3%零样本）、RoboLab-120、RoboTwin 2.0四基准平均成功率达80.0%，较基线Qwen3.8-27B提升60.1个百分点；零样本部署至Franka、UR5e、DexPilot、H1四类真机平台；与GPT-6 Astra配对测试中实现最高3.1倍端到端执行加速。",
+          "limitations": "所有仿真训练数据（13,890场景）未公开具体分布与构建方式，无法判断是否隐含人工筛选偏差；真机验证仅报告成功案例，未提供失败模式分析、鲁棒性统计（如光照/遮挡/延迟下的成功率衰减）或硬件适配开销（如实时性延迟、CPU/GPU负载）。",
+          "significance_take": "显著推进——非增量：它首次将‘跨异构仿真器’从方法论主张变为可复现工程现实，并证明其是打破物理泛化瓶颈的必要条件，而非锦上添花；后续工作若继续沿单仿真路径，将面临明确的可扩展性天花板。",
+          "who_should_read": "做sim2real迁移的研究者应读，能直接复用RUA-Harness接口和DAGPO调度逻辑；工业界机器人工程师应读，可评估零样本部署到自研平台的可行性边界。",
+          "verdict": "必读：它是当前唯一用严格消融+多真机+全开源验证‘仿真多样性驱动泛化’这一命题的工作，且所有组件均可即插即用。",
+          "_llm": "qwen-plus"
+        }
+      },
+      {
+        "arxiv_id": "2612.39048",
+        "title": "MARLIN-VLA: Motion-Aware Representation Learning with Intermediate-Layer Networks for Disturbed Docking",
+        "published": "2026-12-23",
+        "first_seen": "2026-12-28",
+        "url": "https://arxiv.org/abs/2612.39048",
+        "pdf_url": "https://arxiv.org/pdf/2612.39048",
+        "thumb": "assets/thumbs/2612.39048.jpg",
+        "venue": "",
+        "domain": "embodied_ai",
+        "best_route": "vla",
+        "org": "unknown",
+        "country": "unknown",
+        "significance": 78,
+        "significance_reason": "真机风洞实验+多VLA骨干验证+19组中间层配置消融+8550仿真episode评估，证据扎实；但未开源代码/模型/数据，且未证明跨风速/跨平台泛化，未达RT-2级里程碑，属显著推进SOTA的重磅工作。",
+        "merit": 89.0,
+        "hot": 0.0,
+        "combo": 70.6,
+        "rank_tier": "A",
+        "rank_why": "提出了一种新的视觉-语言-动作模型，提高了机器人在风扰下的对接成功率，尽管存在一些夸大但总体上有实际应用价值。",
+        "hf_upvotes": 0,
+        "tier": "heavy",
+        "tldr": "这篇论文提出MARLIN-VLA，通过在视觉-语言-动作模型中加入两个新模块：一个从普通RGB视频里提取类事件运动线索的SEMM，和一个在Transformer中间层监督目标/机械臂/相对位姿的SEAL，来提升机器人在真实风扰下精准对接（docking）的成功率。",
+        "deep": {
+          "hook": "用类事件运动图+中间层几何监督，让VLA模型在真实大风中完成精准机械臂对接",
+          "why_now": "接续OpenVLA/SmolVLA/pi0.5等主流VLA基座模型的落地瓶颈，直击具身智能在开放扰动环境（非平稳运动目标）下的泛化断层；同期工作多聚焦纯仿真或静态任务，MARLIN-VLA是少有在真机风洞中验证闭环docking的VLA改进框架",
+          "problem": "现有VLA模型依赖最终层输出动作，对风扰下目标的非平稳准周期运动缺乏显式运动建模与几何约束，导致精细对接任务失败率极高；仿真到真实风扰场景存在显著表征鸿沟，尤其在目标位姿快速漂移时动作决策失稳",
+          "method": "提出双模块协同架构：SEMM模块将连续RGB帧差分后经因果卷积生成类事件运动图（event-like motion map），注入视觉编码器早期以增强运动敏感性；SEAL模块在Transformer中间层（非仅最后层）施加三重辅助监督——目标中心热图、机械臂末端3D坐标、腕部相机到目标的6D相对位姿，强制隐空间对齐物理 docking 几何结构",
+          "results": "仿真中严格对接成功率提升：OpenVLA-OFT从23.1%→46.9%，SmolVLA从11.1%→27.3%，pi0.5从34.9%→44.7%；真机风洞闭环对接重放成功率从11.7%→32.2%，且首次实现真实风载下的端到端闭环docking；19组中间层配置消融显示最优监督深度带来57.5%相对提升（对比常规final-layer监督）；8550仿真episode评估覆盖多风速扰动模式",
+          "limitations": "未开源代码/模型/数据，复现不可行；所有真机实验仅在单一风洞平台、固定风速档位下进行，未验证跨风速（如5m/s→12m/s）或跨机械臂平台（如UR5→Franka）泛化；SEMM依赖帧差分，对低光照/运动模糊场景鲁棒性存疑；SEAL监督信号需精确标定的真实位姿，未说明标定误差容忍度",
+          "significance_take": "显著推进SOTA——不是简单堆叠模块，而是首次系统论证‘中间层几何监督深度’与‘运动线索注入位置’对VLA鲁棒性的耦合影响，为VLA从‘语言驱动动作’转向‘物理约束驱动动作’提供可量化设计范式",
+          "who_should_read": "做VLA落地、机器人精细操作、sim2real迁移的研究者和工程师，能直接借鉴SEMM/SEAL架构设计、中间层监督策略及风扰docking评估协议",
+          "verdict": "必读——它用扎实的真机风洞实验+多基座验证+深度消融，把VLA在扰动环境下的失败归因锚定到表征学习机制层面，而非笼统归咎于数据或规模",
+          "_llm": "qwen-plus"
+        }
+      }
     ]
   },
   "featured_ids": [
@@ -19635,9 +19745,12 @@
     "2612.36153",
     "2612.36163",
     "2612.36361",
+    "2612.37035",
+    "2612.39048",
     "2612.39800",
-    "2612.40532"
+    "2612.40532",
+    "2612.41437"
   ],
-  "latest": "2026-12-27",
-  "generated_at": "2026-12-27 07:45 UTC"
+  "latest": "2026-12-28",
+  "generated_at": "2026-12-28 08:29 UTC"
 }
