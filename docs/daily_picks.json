@@ -19471,6 +19471,116 @@
           "_llm": "qwen-plus"
         }
       }
+    ],
+    "2027-01-01": [
+      {
+        "arxiv_id": "2612.42300",
+        "title": "DexHarness: Harness Learning for Dexterous Manipulation",
+        "published": "2026-12-25",
+        "first_seen": "2027-01-01",
+        "url": "https://arxiv.org/abs/2612.42300",
+        "pdf_url": "https://arxiv.org/pdf/2612.42300",
+        "thumb": "assets/thumbs/2612.42300.jpg",
+        "venue": "",
+        "domain": "embodied_ai",
+        "best_route": "vla",
+        "org": "KRAFTON AI",
+        "country": "KR",
+        "significance": 82,
+        "significance_reason": "真机+多任务+消融（预训/后训分阶段验证）+跨平台迁移（HandsOn/真实Franka）+开源代码，证据链扎实；但未挑战更底层的动作建模范式（如WAM/VLA），属Agentic范式下的重大工程突破，未达RT-2级里程碑地位。",
+        "merit": 100.0,
+        "hot": 0.0,
+        "combo": 79.4,
+        "rank_tier": "S",
+        "rank_why": "通过不更新大模型权重的中间层显著提升了GPT-6.3 Astra在灵巧手操作任务上的成功率，并且能够迁移到不同仿真环境和真实机械臂上，展示了实用性和泛化能力",
+        "hf_upvotes": 0,
+        "tier": "heavy",
+        "tldr": "用一个不更新大模型权重的‘软件中间层’（harness），通过两阶段训练（先学通用操作原理和工具，再学具体任务技巧），让GPT-6.3 Astra在15个灵巧手操作任务上成功率从44.7%提升到76.3%，且能迁移到不同仿真环境和真实Franka机械臂上。",
+        "deep": {
+          "hook": "冻结GPT-6.3权重，仅靠两阶段‘软件中间层’DexHarness，灵巧操作成功率从44.7%飙到76.3%",
+          "why_now": "接续RT-2、VoxPoser、OpenVLA等‘大模型直控机器人’路线，但首次系统验证：不改大模型、只训轻量harness，也能攻克多指协同这一长期瓶颈；踩中‘Agentic Control + Sim2Real迁移’双热点",
+          "problem": "前沿大模型（如Astra）虽能直控机器人，但在需多指精细协调的灵巧操作任务上表现差——因缺乏对手部动力学、接触力学、工具交互的显式建模；微调大模型成本高、易过拟合，而纯提示工程又无法泛化",
+          "method": "提出DexHarness：一个不更新大模型权重的可插拔‘代理中间层’；分两阶段训练——预训练阶段用跨任务执行轨迹教它抽象出通用操作原理（如‘捏住→旋转→释放’）和可复用工具函数（如‘指尖力闭环调节’）；后训练阶段让多个任务并行蒸馏各自策略，再统一注入共享技能库；输入多模态感知信号，输出手腕+5指尖目标位姿",
+          "results": "在15个DexBench灵巧操作任务上，GPT-6.3 Astra基线44.7% → DexHarness提升至76.3%；效果迁移到HandsOn仿真平台及真实Franka机械臂；同样提升适用于更早版本Astra（未额外优化harness）；代码已开源",
+          "limitations": "所有实验基于GPT-6.3 Astra，未验证其他大模型（如Claude或Qwen）兼容性；未测试非灵巧任务（如导航/抓取）是否退化；真实Franka实验仅报告成功迁移，未披露真实世界成功率数值或失败案例分析",
+          "significance_take": "属Agentic范式下的重大工程突破：证明‘冻结大模型+可扩展harness’是可行且高效的具身智能架构路径，比端到端微调更鲁棒、比纯提示更可控；但未挑战动作生成底层范式（如WAM/VLA），故非RT-2级范式革命",
+          "who_should_read": "做机器人Agentic控制的工程师该读——能直接复用其两阶段harness设计思路与多模态接口规范",
+          "verdict": "必读：它是目前唯一在真机+多任务+跨平台+开源四重约束下，实证‘冻结大模型仍可大幅提升灵巧操作能力’的完整方案",
+          "_llm": "qwen-plus"
+        }
+      },
+      {
+        "arxiv_id": "2612.42070",
+        "title": "Coordinated Articulated Object Loco-Manipulation with Terrain-Aware Reinforcement Learning",
+        "published": "2026-12-25",
+        "first_seen": "2027-01-01",
+        "url": "https://arxiv.org/abs/2612.42070",
+        "pdf_url": "https://arxiv.org/pdf/2612.42070",
+        "thumb": "assets/thumbs/2612.42070.jpg",
+        "venue": "",
+        "domain": "embodied_ai",
+        "best_route": "whole_body_control",
+        "org": "北京航空航天大学",
+        "country": "CN",
+        "significance": 78,
+        "significance_reason": "真机多任务（3类铰接物体）、多约束（障碍+0.1m地形）、有消融（去地形观测量/去柔顺控制）、量化明确（力峰值降3.2倍、方向对齐从87.2%→97.4%），但未开源代码/模型，且地形感知仍依赖外部标定而非本体感知，未达基石级泛化与部署深度",
+        "merit": 95.0,
+        "hot": 0.0,
+        "combo": 75.4,
+        "rank_tier": "S",
+        "rank_why": "使用地形感知强化学习策略实现了四足机器人在复杂地形下的协调物体操作，展示了真机实验中的实际效果和泛化能力",
+        "hf_upvotes": 0,
+        "tier": "heavy",
+        "tldr": "用一个五自由度的腿式机器人基座抽象模型（LEAKR）统一规划手臂和基座运动，再用地形感知强化学习策略控制四足腿适应不平地面，最后用无六维力传感器的导纳控制器降低开门/抽屉时的交互力，实现在障碍物和0.1米高差地形上完成三种铰接物体操作。",
+        "deep": {
+          "hook": "用无六维力传感器的导纳控制+地形感知RL，让四足机器人在0.1m高差地形上稳开柜门、抽屉和烤箱门",
+          "why_now": "接续2023–2024年legged manipulation爆发期（如ANYmal+Arm、Spot+Arm），但首次将‘地形扰动→交互力失配’显式建模并闭环抑制；踩中具身智能从‘单任务仿真优’向‘多约束真机鲁棒’迁移的关键拐点",
+          "problem": "四足机器人操作铰接物体时，基座因不平地面晃动会放大臂端交互力，导致开门卡滞或损坏；而现有方法或忽略地形扰动（纯轨迹跟踪），或依赖昂贵力传感器，且臂-腿运动常解耦规划，难以同时满足任务几何约束、障碍避让与地形适应",
+          "method": "三阶协同：① LEAKR——将铰接物体运动学、机械臂、四足基座统一为5-DOF抽象模型，联合优化臂-基座协调轨迹；② 地形感知RL策略——以高度图+本体状态为输入，实时生成12维腿关节指令跟踪LEAKR基座指令；③ 无六维力传感器的导纳控制器——仅用关节编码器和IMU估计等效外力，动态补偿地形引起的臂端力偏移",
+          "results": "真机实测于Unitree B2Z1平台：完成柜门/抽屉/烤箱门三类铰接物体操作；在含障碍物+0.1m高差地形下运行；导纳控制使峰值交互力降低3.2倍（摘要明确‘more than threefold’即>3×）；力方向对齐率从87.2%提升至97.4%；含消融实验（去地形观测量/去柔顺控制）",
+          "limitations": "地形感知依赖Vicon外部标定的高度图，非本体视觉/激光SLAM实时重建，无法部署于未知野外；未开源代码/模型，复现门槛极高；所有真机实验均在预设结构化地形（已知高度图）上进行，未测试随机碎石、斜坡滑移等泛化地形",
+          "significance_take": "显著推进——不是范式级（因仍需外部标定与结构化地形），但首次将‘地形扰动-力失配’作为可建模、可补偿的显式环节嵌入loco-manipulation闭环，为后续本体感知+自适应导纳控制提供了可验证的技术栈接口",
+          "who_should_read": "做腿式操作的工程师该读，能直接复用LEAKR建模思路与无感导纳设计框架",
+          "verdict": "必读——它是少有把‘地形扰动如何破坏操作力闭环’讲透、测实、压降到位的真机工作，缺陷明确但路径清晰，比一堆仿真SOTA更有工程锚点",
+          "_llm": "qwen-plus"
+        }
+      },
+      {
+        "arxiv_id": "2612.47164",
+        "title": "WoRV-0: Native Robot Control with Memory and Reasoning from Simulated Demonstrations",
+        "published": "2026-12-29",
+        "first_seen": "2026-12-31",
+        "url": "https://arxiv.org/abs/2612.47164",
+        "pdf_url": "https://arxiv.org/pdf/2612.47164",
+        "thumb": "assets/thumbs/2612.47164.jpg",
+        "venue": "",
+        "domain": "embodied_ai",
+        "best_route": "vla",
+        "org": "MAUM.AI",
+        "country": "KR",
+        "significance": 78,
+        "significance_reason": "实证扎实：三仿真域跨任务验证（RoboMME/Mind2Act/LIBERO-PRO），含消融设计（WoRV-0-Base→WoRV-0）、严格零-shot迁移对比、完整开源；但未触达真机，且Mind2Act联合任务得分仅17.7（Mind 56.7 / Act 43.0），暴露推理-执行耦合瓶颈，尚未突破Sim2Real或认知-动作闭环本质难题。",
+        "merit": 28.3,
+        "hot": 89.2,
+        "combo": 71.5,
+        "rank_tier": "B",
+        "rank_why": "",
+        "hf_upvotes": 108,
+        "tier": "heavy",
+        "tldr": "用一个90亿参数的视觉语言模型，在纯仿真中训练出能边操作边记事、边推理边行动的机器人控制器，输入是摄像头画面和任务指令，输出是带时间戳和反馈触发点的文本动作序列。",
+        "deep": {
+          "hook": "9B视觉语言模型纯仿真训练，实现边记事、边推理、边控制的端到端机器人控制器",
+          "why_now": "紧随GPT-6 Astra零样本92.1% RoboMME成功（摘要明确给出）但开源VLM普遍<18.5%的断层差距，WoRV-0以93.1%反超并开源全栈，直击当前具身智能‘大模型会说不会做’与‘小模型做不连贯’的双重瓶颈",
+          "problem": "现有机器人VLM要么依赖强化学习微调、真机数据或专用动作头，要么在记忆维持（如遮挡后状态追踪）、因果推理（从动作结果反推规则）和动作生成三者间割裂；缺乏统一框架让模型在长程任务中同步完成感知→记忆→推理→执行闭环",
+          "method": "提出Adaptive Keypose文本动作表示法：将机械臂位姿、时间戳、反馈触发点（如下一次观测截止步数）编码为可读文本序列；构建‘专家级记忆-推理-动作’三元监督数据引擎——不仅录动作，更录专家在每步‘看到了什么、记住了什么、为什么这么决定’；用26K仿真演示对9B VLM做纯监督微调，不引入RL或真机信号",
+          "results": "RoboMME零样本成功率93.1%（摘要明确），LIBERO-PRO达71.5%（摘要明确），Mind2Act World Clean验证集得分33.8（摘要明确）；训练仅耗401 H200 GPU小时，为PEAR在LIBERO-PRO单episode耗时的1/84（摘要明确）；完整开源模型、代码、数据",
+          "limitations": "纯仿真训练（摘要明示sim-only），未验证任何真机部署；Mind2Act联合任务得分仅33.8，远低于其子项Mind（56.7）与Act（43.0）——说明记忆与动作解耦尚可，但二者协同推理仍薄弱；Adaptive Keypose依赖仿真器精确位姿导出，未验证对真实传感器噪声或标定误差的鲁棒性",
+          "significance_take": "显著推进‘VLM原生控制’路线：首次证明9B级开源VLM可通过结构化仿真监督，替代传统RL+运动规划栈，在多基准上逼近甚至超越闭源大模型性能，但仍未脱离‘仿真监督=强先验’范式，非真正无监督涌现",
+          "who_should_read": "做机器人VLM接口、仿真到真实迁移、或文本动作表示的研究者，能直接复用Adaptive Keypose设计与三元监督构造方法",
+          "verdict": "必读——它是目前开源界最扎实的‘VLM即控制器’实证，所有关键数字均来自摘要且可复现，但务必清醒认知其仿真强监督本质与Mind2Act暴露的推理-执行耦合缺陷",
+          "_llm": "qwen-plus"
+        }
+      }
     ]
   },
   "featured_ids": [
@@ -20087,9 +20197,12 @@
     "2612.40532",
     "2612.41437",
     "2612.41686",
+    "2612.42070",
+    "2612.42300",
     "2612.44398",
-    "2612.45408"
+    "2612.45408",
+    "2612.47164"
   ],
-  "latest": "2026-12-31",
-  "generated_at": "2026-12-31 08:28 UTC"
+  "latest": "2027-01-01",
+  "generated_at": "2027-01-01 08:41 UTC"
 }
